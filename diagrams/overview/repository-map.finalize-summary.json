@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/src/repository-map.json",
+    "sha256": "eb50671dcbabe43af960e0cf24dfed1646673b25bf84093f1b8d5710c3ed8b87",
+    "bytes": 12693
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.html",
+    "sha256": "93cdafce213bbe48a1a065dc95269e0777374cc7f94e8d882d57f694cb4ef027",
+    "bytes": 982733
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1250,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

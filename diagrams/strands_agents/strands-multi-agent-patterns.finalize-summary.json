@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/src/strands-multi-agent-patterns.json",
+    "sha256": "99057dca9d0c901353c49b0d90621de312d42c04bde7104d8b4dfb296ae10ea4",
+    "bytes": 13201
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.html",
+    "sha256": "be7484ac39644f2ef22d518c44ea5a245b3af805c52e394428cacec7055ec458",
+    "bytes": 966164
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1475,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

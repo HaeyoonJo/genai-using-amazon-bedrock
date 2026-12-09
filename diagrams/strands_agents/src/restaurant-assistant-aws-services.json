@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": { "mode": "auto" },
+  "meta": {
+    "title": "Restaurant Assistant: one Strands agent on AWS services (레스토랑 어시스턴트)",
+    "output": "diagrams/strands_agents/restaurant-assistant-aws-services.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "components": [
+    {
+      "id": "user", "type": "external", "label": "User", "sublabel": "notebook prompts",
+      "explanation": "EN: The notebook calls the agent with three prompts: a greeting, a reservation request, and the missing details (8pm, 4 people, Anna). KO: 노트북이 에이전트를 세 번 호출합니다: 인사, 예약 요청, 부족한 정보(오후 8시, 4명, Anna) 답변.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 618, "end_line": 618, "label": "first prompt" }]
+    },
+    {
+      "id": "agent", "type": "backend", "label": "Restaurant Helper", "sublabel": "single Strands Agent",
+      "explanation": "EN: One Agent with a system prompt and five tools: retrieve, current_time, get_booking_details, create_booking, delete_booking. The model decides which tool to call. KO: 시스템 프롬프트와 도구 5개(retrieve, current_time, get_booking_details, create_booking, delete_booking)를 가진 단일 에이전트입니다. 어떤 도구를 호출할지는 모델이 결정합니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 576, "end_line": 580, "label": "Agent(...)" }]
+    },
+    {
+      "id": "model", "type": "cloud", "label": "Bedrock model", "sublabel": "Claude Sonnet 4.6, thinking off",
+      "explanation": "EN: BedrockModel with model_id us.anthropic.claude-sonnet-4-6 and thinking disabled. It plans, calls tools and writes the final answer. KO: BedrockModel(us.anthropic.claude-sonnet-4-6), thinking 비활성화. 계획 수립, 도구 호출, 최종 답변을 담당합니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 485, "end_line": 496, "label": "BedrockModel" }]
+    },
+    {
+      "id": "retrieve", "type": "backend", "label": "retrieve tool", "sublabel": "custom @tool",
+      "explanation": "EN: A hand-written tool that calls the bedrock-agent-runtime Retrieve API with managedSearchConfiguration, because the strands-tools retrieve tool only supports self-managed vector stores. KO: strands-tools의 retrieve는 자체 관리형 벡터 저장소만 지원하므로, managedSearchConfiguration으로 Retrieve API를 호출하는 도구를 직접 작성했습니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 536, "end_line": 560, "label": "retrieve()" }]
+    },
+    {
+      "id": "booking", "type": "backend", "label": "Booking tools", "sublabel": "get · create · delete",
+      "explanation": "EN: get_booking_details (@tool in the notebook), create_booking (TOOL_SPEC module) and delete_booking (@tool module). Each reads the table name from SSM, then calls get_item, put_item or delete_item. KO: get_booking_details(노트북 내 @tool), create_booking(TOOL_SPEC 모듈), delete_booking(@tool 모듈). SSM에서 테이블 이름을 읽은 뒤 get_item, put_item, delete_item을 호출합니다.",
+      "sources": [
+        { "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 212, "end_line": 232, "label": "get_booking_details" },
+        { "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 363, "end_line": 395, "label": "create_booking" },
+        { "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 271, "end_line": 292, "label": "delete_booking" }
+      ]
+    },
+    {
+      "id": "clock", "type": "backend", "label": "current_time", "sublabel": "strands-tools built-in",
+      "explanation": "EN: Built-in tool imported from strands_tools. It lets the agent resolve relative dates such as 'tonight'. It calls no AWS service. KO: strands_tools의 기본 제공 도구입니다. '오늘 밤' 같은 상대 날짜를 해석할 때 쓰이며 AWS 서비스를 호출하지 않습니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/connecting-with-aws-services.ipynb", "line": 516, "end_line": 516, "label": "import current_time" }]
+    },
+    {
+      "id": "kb", "type": "database", "label": "Managed Knowledge Base", "sublabel": "restaurant-assistant",
+      "explanation": "EN: A MANAGED knowledge base (embeddingModelType MANAGED) with an S3 data source; no vector store to run. It is created with the pre-provisioned service role found in SSM /bootcamp/knowledge-base/role-arn. KO: embeddingModelType이 MANAGED인 관리형 지식 기반이며 S3를 데이터 소스로 사용합니다(별도 벡터 저장소 없음). SSM /bootcamp/knowledge-base/role-arn의 사전 프로비저닝된 서비스 역할로 생성됩니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/prereqs/knowledge_base.py", "line": 104, "end_line": 114, "label": "create_knowledge_base" }]
+    },
+    {
+      "id": "bucket", "type": "database", "label": "S3 data bucket", "sublabel": "restaurant .docx files",
+      "explanation": "EN: Bucket bedrock-kb-<account>-restaurant-assistant. The 12 restaurant .docx files from kb_files/ are uploaded here and ingested by the knowledge base. KO: bedrock-kb-<account>-restaurant-assistant 버킷입니다. kb_files/의 레스토랑 .docx 파일이 업로드되고 지식 기반이 수집합니다.",
+      "sources": [{ "path": "strands_agents/02-connecting-with-aws-services/prereqs/knowledge_base.py", "line": 86, "end_line": 88, "label": "bucket name" }]
+    },
+    {
+      "id": "table", "type": "database", "label": "DynamoDB bookings", "sublabel": "restaurant-assistant-bookings",
+      "explanation": "EN: On-demand table. Partition key booking_id, sort key restaurant_name. KO: 온디맨드 테이블이며 파티션 키는 booking_id, 정렬 키는 restaurant_name입니다.",
+      "sources": [
+        { "path": "strands_agents/02-connecting-with-aws-services/prereqs/dynamodb.py", "line": 48, "end_line": 59, "label": "create_table" },
+        { "path": "strands_agents/02-connecting-with-aws-services/prereqs/prereqs_config.yaml", "line": 4, "end_line": 6, "label": "table and keys" }
+      ]
+    },
+    {
+      "id": "ssm", "type": "cloud", "label": "SSM Parameter Store", "sublabel": "kb-id · table-name",
+      "explanation": "EN: Holds restaurant-assistant-kb-id and restaurant-assistant-table-name, written by the prerequisite scripts and read by the notebook and the booking tools. KO: restaurant-assistant-kb-id와 restaurant-assistant-table-name을 저장합니다. 사전 구성 스크립트가 쓰고 노트북과 예약 도구가 읽습니다.",
+      "sources": [
+        { "path": "strands_agents/02-connecting-with-aws-services/prereqs/knowledge_base.py", "line": 248, "end_line": 254, "label": "put kb-id" },
+        { "path": "strands_agents/02-connecting-with-aws-services/prereqs/dynamodb.py", "line": 65, "end_line": 71, "label": "put table-name" }
+      ]
+    },
+    {
+      "id": "deploy", "type": "external", "label": "deploy_prereqs.sh", "sublabel": "cleanup.sh reverses it",
+      "explanation": "EN: Runs prereqs/knowledge_base.py --mode create (bucket, knowledge base, data source, upload, ingestion, kb-id parameter), then prereqs/dynamodb.py --mode create (table, table-name parameter). cleanup.sh runs both with --mode delete. KO: knowledge_base.py --mode create(버킷, 지식 기반, 데이터 소스, 업로드, 수집, kb-id 파라미터)에 이어 dynamodb.py --mode create(테이블, table-name 파라미터)를 실행합니다. cleanup.sh는 둘 다 --mode delete로 실행합니다.",
+      "sources": [
+        { "path": "strands_agents/02-connecting-with-aws-services/deploy_prereqs.sh", "line": 1, "end_line": 7 },
+        { "path": "strands_agents/02-connecting-with-aws-services/cleanup.sh", "line": 1, "end_line": 7 }
+      ]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "AWS region (from AWS_REGION)", "wraps": ["model", "kb", "bucket", "table", "ssm"] }
+  ],
+  "connections": [
+    { "id": "user-to-agent", "from": "user", "to": "agent", "label": "prompt", "variant": "emphasis" },
+    { "id": "agent-to-model", "from": "agent", "to": "model", "label": "inference" },
+    { "id": "agent-to-retrieve", "from": "agent", "to": "retrieve", "label": "tool call" },
+    { "id": "agent-to-booking", "from": "agent", "to": "booking", "label": "tool call" },
+    { "id": "agent-to-clock", "from": "agent", "to": "clock", "label": "tool call" },
+    { "id": "retrieve-to-kb", "from": "retrieve", "to": "kb", "label": "Retrieve API" },
+    { "id": "kb-to-bucket", "from": "kb", "to": "bucket", "label": "S3 data source", "variant": "dashed" },
+    { "id": "booking-to-table", "from": "booking", "to": "table", "label": "get / put / delete item" },
+    { "id": "booking-to-ssm", "from": "booking", "to": "ssm", "label": "table-name", "variant": "dashed" },
+    { "id": "retrieve-to-ssm", "from": "retrieve", "to": "ssm", "label": "kb-id", "variant": "dashed" },
+    { "id": "deploy-to-kb", "from": "deploy", "to": "kb", "label": "create + ingest", "variant": "dashed" },
+    { "id": "deploy-to-table", "from": "deploy", "to": "table", "label": "create table", "variant": "dashed" },
+    { "id": "deploy-to-ssm", "from": "deploy", "to": "ssm", "label": "put parameters", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Runtime path", "items": ["The agent reads kb-id and table-name from SSM at notebook setup", "Booking tools read table-name again on each call (create, delete)"] },
+    { "dot": "amber", "title": "Prerequisites", "items": ["Dashed lines run only during deploy_prereqs.sh, or are one-time reads", "The KB service role is pre-provisioned, not created here"] }
+  ]
+}

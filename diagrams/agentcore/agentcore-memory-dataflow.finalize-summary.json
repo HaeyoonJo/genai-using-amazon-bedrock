@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/agentcore-memory-dataflow.json",
+    "sha256": "d8a2643dfeb18652a195524ac16f9afa8be8f484d732410924cef24c26c042ec",
+    "bytes": 11652
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.html",
+    "sha256": "c29aa95c05b9131c6909f105561dd0c8a997c893fed5462c05dd965282d434d2",
+    "bytes": 950710
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1087,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

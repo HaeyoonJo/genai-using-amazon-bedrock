@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+    "sha256": "ae4320250845cd0ea54d050abd0547ac172446745880d98f5c225c3e0d04859f",
+    "bytes": 15709
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+    "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+    "bytes": 961925
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1292,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

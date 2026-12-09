@@ -1,0 +1,400 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "Bedrock Data Automation: document processing data flow",
+  "subtitle": "BDA 문서 처리 데이터 흐름 (Lab 1 standard output, Lab 2 custom output)",
+  "output": "diagrams/bedrock_data_automation/bda-document-processing-dataflow.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "repository": {
+   "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+   "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+   "provider": "github"
+  }
+ },
+ "stages": [
+  {
+   "label": "Inputs"
+  },
+  {
+   "label": "Stage + define"
+  },
+  {
+   "label": "Project + invoke"
+  },
+  {
+   "label": "Job result"
+  },
+  {
+   "label": "Read outputs"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "docs",
+   "type": "external",
+   "label": "Sample documents",
+   "sublabel": "BankStatement.jpg, PDFs",
+   "stage": 0,
+   "row": 0,
+   "tag": "local",
+   "explanation": "EN: Local files the labs process: BankStatement.jpg, the Monthly Treasury Statement PDF (downloaded with download_document), and claims-pack.pdf. upload_file copies each to the input prefix. KO: 실습이 처리하는 로컬 파일입니다. BankStatement.jpg, 다운로드한 Monthly Treasury Statement PDF, claims-pack.pdf를 upload_file로 입력 prefix에 올립니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 250,
+     "label": "Lab 1 upload_file"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 157,
+     "label": "Lab 2 upload_file"
+    }
+   ]
+  },
+  {
+   "id": "schemas",
+   "type": "external",
+   "label": "Blueprint schemas",
+   "sublabel": "data/blueprints/*.json",
+   "stage": 0,
+   "row": 1,
+   "tag": "Lab 2",
+   "explanation": "EN: Lab 2 loads claims_form.json and discharge_summary.json and passes each schema to create_or_update_blueprint. KO: Lab 2는 claims_form.json과 discharge_summary.json을 읽어 각 스키마를 create_or_update_blueprint에 전달합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/data/blueprints/claims_form.json",
+     "line": 1,
+     "label": "claims_form blueprint schema"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 403,
+     "label": "schema -> create_or_update_blueprint"
+    }
+   ]
+  },
+  {
+   "id": "s3in",
+   "type": "database",
+   "label": "S3 input",
+   "sublabel": "bda/input prefix",
+   "stage": 1,
+   "row": 0,
+   "tag": "S3",
+   "explanation": "EN: Bucket pace-bootcamp-bda-bucket-<account>-<region> created in Lab 1 (create_bucket, tagged app=pace_bootcamp). Documents are uploaded under bda/input; Lab 2 reuses the same bucket name. KO: Lab 1에서 만든 버킷(create_bucket, app=pace_bootcamp 태그)의 bda/input 아래에 문서를 올립니다. Lab 2도 같은 버킷 이름을 사용합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 149,
+     "label": "create_bucket"
+    },
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 250,
+     "label": "upload to input key"
+    }
+   ]
+  },
+  {
+   "id": "blueprints",
+   "type": "cloud",
+   "label": "Blueprints",
+   "sublabel": "custom + catalog",
+   "stage": 1,
+   "row": 1,
+   "tag": "Lab 2",
+   "explanation": "EN: create_or_update_blueprint lists existing blueprints, then calls update_blueprint or create_blueprint and returns the ARN. The Lab 2 project also references two catalog blueprints (prescription-label, us-medical-insurance-card). KO: create_or_update_blueprint는 기존 blueprint를 조회한 뒤 update_blueprint 또는 create_blueprint를 호출해 ARN을 반환합니다. 프로젝트에는 카탈로그 blueprint 2개(prescription-label, us-medical-insurance-card)도 함께 들어갑니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 103,
+     "end_line": 136,
+     "label": "create_or_update_blueprint"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 468,
+     "label": "custom_output_configuration"
+    }
+   ]
+  },
+  {
+   "id": "stdcfg",
+   "type": "backend",
+   "label": "Standard output config",
+   "sublabel": "granularity, bbox, formats",
+   "stage": 1,
+   "row": 2,
+   "tag": "inline dict",
+   "explanation": "EN: standard_output_config in Lab 1 Part B enables DOCUMENT/PAGE/ELEMENT/LINE/WORD granularity, bounding boxes, generativeField, text formats (PLAIN_TEXT, MARKDOWN, HTML, CSV) and additional file formats. Lab 2 uses a smaller one (DOCUMENT + PAGE, MARKDOWN). KO: Lab 1 Part B의 standard_output_config는 DOCUMENT/PAGE/ELEMENT/LINE/WORD 세분화, bounding box, generativeField, 텍스트 형식(PLAIN_TEXT, MARKDOWN, HTML, CSV), 추가 파일 형식을 켭니다. Lab 2는 DOCUMENT+PAGE, MARKDOWN만 사용하는 더 작은 설정입니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 1147,
+     "label": "standard_output_config"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 453,
+     "label": "Lab 2 standard config"
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "type": "backend",
+   "label": "invoke_data_automation_async",
+   "sublabel": "input s3Uri + output s3Uri",
+   "stage": 2,
+   "row": 0,
+   "tag": "runtime",
+   "explanation": "EN: bda_runtime_client.invoke_data_automation_async takes inputConfiguration.s3Uri, outputConfiguration.s3Uri, the data-automation-profile ARN and a project ARN. Lab 1 Part A passes the AWS public-default project; Part B and Lab 2 pass their own project ARN with stage LIVE. It returns an invocationArn. KO: invoke_data_automation_async는 입력 s3Uri, 출력 s3Uri, data-automation-profile ARN, 프로젝트 ARN을 받아 invocationArn을 반환합니다. Lab 1 Part A는 AWS public-default 프로젝트를, Part B와 Lab 2는 직접 만든 프로젝트(stage LIVE)를 사용합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 363,
+     "end_line": 376,
+     "label": "Lab 1 invoke (public-default)"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 652,
+     "label": "Lab 2 invoke"
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "type": "cloud",
+   "label": "BDA project",
+   "sublabel": "standard + custom + splitter",
+   "stage": 2,
+   "row": 1,
+   "tag": "control plane",
+   "explanation": "EN: create_data_automation_project (or update_data_automation_project when the name exists) with standardOutputConfiguration. Lab 2 adds customOutputConfiguration (4 blueprints) and overrideConfiguration document.splitter ENABLED; wait_for_project_completion polls until COMPLETED. Names: advanced_standard_output_project (Lab 1), document-custom-output-multiple-blueprints (Lab 2). KO: standardOutputConfiguration으로 create_data_automation_project를 호출합니다(이름이 있으면 update). Lab 2는 customOutputConfiguration(blueprint 4개)과 document.splitter ENABLED override를 추가하며, wait_for_project_completion이 COMPLETED까지 폴링합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 1280,
+     "label": "Lab 1 create project"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 514,
+     "end_line": 536,
+     "label": "Lab 2 create/update project"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 491,
+     "label": "splitter override"
+    }
+   ]
+  },
+  {
+   "id": "poll",
+   "type": "backend",
+   "label": "Status poll",
+   "sublabel": "get_data_automation_status",
+   "stage": 3,
+   "row": 0,
+   "tag": "15 x 30 s",
+   "explanation": "EN: wait_for_job_to_complete calls get_data_automation_status up to 15 times, 30 s apart. Success returns the response whose outputConfiguration.s3Uri points to the job metadata; ClientError or ServiceError raises, and running out of iterations raises a timeout. KO: wait_for_job_to_complete는 30초 간격으로 최대 15회 get_data_automation_status를 호출합니다. Success이면 outputConfiguration.s3Uri(job metadata 위치)를 가진 응답을 반환하고, ClientError/ServiceError나 반복 초과는 예외를 냅니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 34,
+     "end_line": 57,
+     "label": "wait_for_job_to_complete"
+    }
+   ]
+  },
+  {
+   "id": "s3out",
+   "type": "database",
+   "label": "S3 output",
+   "sublabel": "bda/output/<job>/",
+   "stage": 3,
+   "row": 1,
+   "tag": "S3",
+   "explanation": "EN: BDA writes the job metadata plus, per segment, standard_output_path and (for Lab 2 blueprint matches) custom_output_path result.json files under bda/output. KO: BDA는 bda/output 아래에 job metadata와 세그먼트별 standard_output_path, (Lab 2 blueprint 일치 시) custom_output_path result.json을 기록합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 171,
+     "label": "bda_s3_output_location"
+    },
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 872,
+     "label": "standard_output_path"
+    }
+   ]
+  },
+  {
+   "id": "std",
+   "type": "backend",
+   "label": "Standard output",
+   "sublabel": "pages, elements, tables",
+   "stage": 4,
+   "row": 0,
+   "tag": "Lab 1",
+   "explanation": "EN: Lab 1 reads job metadata with read_s3_object, follows output_metadata[...].segment_metadata[0].standard_output_path, then explores metadata, document statistics, pages, elements, tables, figures, words and lines (bounding boxes included). KO: Lab 1은 read_s3_object로 job metadata를 읽고 standard_output_path를 따라가 메타데이터, 문서 통계, 페이지, 요소, 표, 그림, 단어, 줄(bounding box 포함)을 살펴봅니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 513,
+     "label": "read job_metadata"
+    },
+    {
+     "path": "bedrock_data_automation/01_standard_output_basic_to_advanced.ipynb",
+     "line": 872,
+     "end_line": 876,
+     "label": "load standard output"
+    }
+   ]
+  },
+  {
+   "id": "custom",
+   "type": "backend",
+   "label": "Custom output + confidence",
+   "sublabel": "matched_blueprint, QA",
+   "stage": 4,
+   "row": 2,
+   "tag": "Lab 2",
+   "explanation": "EN: Lab 2 loads each segment's standard output and, only when custom_output_status is MATCH, its custom output. transform_custom_output attaches field confidence; validate_extraction_quality marks PASS, REVIEW_NEEDED (blueprint confidence below 0.8 or field confidence below 0.7) or NO_MATCH. KO: Lab 2는 세그먼트별 standard output과, custom_output_status가 MATCH인 경우에만 custom output을 읽습니다. transform_custom_output이 필드 신뢰도를 붙이고, validate_extraction_quality가 PASS, REVIEW_NEEDED(blueprint 0.8 미만 또는 필드 0.7 미만), NO_MATCH로 판정합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 795,
+     "label": "MATCH -> custom output"
+    },
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 139,
+     "end_line": 169,
+     "label": "transform_custom_output"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 1137,
+     "label": "validate_extraction_quality"
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "upload",
+   "from": "docs",
+   "to": "s3in",
+   "label": "upload_file",
+   "classification": "documents",
+   "variant": "emphasis"
+  },
+  {
+   "id": "schema-to-bp",
+   "from": "schemas",
+   "to": "blueprints",
+   "label": "create_blueprint",
+   "classification": "blueprint schema",
+   "variant": "default"
+  },
+  {
+   "id": "bp-to-project",
+   "from": "blueprints",
+   "to": "project",
+   "label": "blueprint ARNs",
+   "classification": "customOutputConfiguration",
+   "variant": "default"
+  },
+  {
+   "id": "cfg-to-project",
+   "from": "stdcfg",
+   "to": "project",
+   "label": "standard config",
+   "classification": "standardOutputConfiguration",
+   "variant": "default"
+  },
+  {
+   "id": "input-to-job",
+   "from": "s3in",
+   "to": "job",
+   "label": "input s3Uri",
+   "classification": "documents",
+   "variant": "emphasis"
+  },
+  {
+   "id": "project-to-job",
+   "from": "project",
+   "to": "job",
+   "label": "project ARN",
+   "classification": "configuration",
+   "variant": "default"
+  },
+  {
+   "id": "job-to-poll",
+   "from": "job",
+   "to": "poll",
+   "label": "invocationArn",
+   "classification": "async handle",
+   "variant": "dashed"
+  },
+  {
+   "id": "job-to-output",
+   "from": "job",
+   "to": "s3out",
+   "label": "writes results",
+   "classification": "async output",
+   "variant": "dashed"
+  },
+  {
+   "id": "poll-to-std",
+   "from": "poll",
+   "to": "std",
+   "label": "metadata URI",
+   "classification": "outputConfiguration.s3Uri",
+   "variant": "default"
+  },
+  {
+   "id": "out-to-std",
+   "from": "s3out",
+   "to": "std",
+   "label": "standard path",
+   "classification": "result.json",
+   "variant": "emphasis"
+  },
+  {
+   "id": "out-to-custom",
+   "from": "s3out",
+   "to": "custom",
+   "label": "MATCH segments",
+   "classification": "custom_output_path",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "Two output modes / 두 가지 출력",
+   "items": [
+    "EN: Standard output needs only a project with standardOutputConfiguration (or the AWS public-default project).",
+    "KO: 표준 출력은 standardOutputConfiguration만 있는 프로젝트(또는 AWS public-default)면 됩니다.",
+    "EN: Custom output adds blueprints; a document splitter lets one PDF yield several segments.",
+    "KO: 커스텀 출력은 blueprint를 더하고, splitter가 PDF 하나를 여러 세그먼트로 나눕니다."
+   ]
+  },
+  {
+   "dot": "orange",
+   "title": "Reading results / 결과 읽기",
+   "items": [
+    "EN: The metadata URI from the status poll leads to job metadata, which lists the per-segment output paths in S3; Lab 2 reads custom paths from the same metadata.",
+    "KO: 상태 폴링이 돌려준 metadata URI가 job metadata를 가리키고, 그 안에 세그먼트별 S3 출력 경로가 있습니다. Lab 2의 custom 경로도 같은 metadata에서 읽습니다.",
+    "EN: Cleanup deletes the uploaded files, blueprints and project; job output deletion is commented out.",
+    "KO: 정리 단계는 업로드한 파일, blueprint, 프로젝트를 삭제하며 job 출력 삭제는 주석 처리돼 있습니다."
+   ]
+  }
+ ]
+}

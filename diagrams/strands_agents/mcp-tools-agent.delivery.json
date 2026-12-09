@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7fba91bd-0c57-4df5-b9d2-5f104e980230",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/src/mcp-tools-agent.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/mcp-tools-agent.html",
+  "specification": {
+    "sha256": "e7d7c383a46a390ca9a8cba100df25a27d751fb186891b8102d78ef4a10652cd",
+    "bytes": 8520
+  },
+  "artifact": {
+    "sha256": "4004f10dfcc3df261352c4ea7122790dc2821f4e2cc6427179635e30b454f9f9",
+    "bytes": 959501
+  }
+}

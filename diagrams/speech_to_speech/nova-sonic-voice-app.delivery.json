@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "053635d6-4e6c-4716-ae56-fc16b71c2155",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-voice-app.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+  "specification": {
+    "sha256": "80dd154bd0377a99451a5ff2de9f9de699f9defa9d56d057365cce18ab4208bd",
+    "bytes": 17109
+  },
+  "artifact": {
+    "sha256": "62c5daf12c70f482d86c3e6261d56d0c2890c4cb1c129f66783c19158e1da0d6",
+    "bytes": 982730
+  }
+}

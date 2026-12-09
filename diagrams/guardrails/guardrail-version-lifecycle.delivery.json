@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f0980818-c907-410a-adac-c1f3aad2f56e",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/guardrails/src/guardrail-version-lifecycle.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/guardrails/guardrail-version-lifecycle.html",
+  "specification": {
+    "sha256": "951f878e21b3b55172c8050676b1c4b77699ee9186000ee39c20e713ab32489a",
+    "bytes": 5406
+  },
+  "artifact": {
+    "sha256": "8acede4fda20200f72115e7f96eafef5ae1e98c1539a58b53cba6d8233a8711a",
+    "bytes": 935714
+  }
+}

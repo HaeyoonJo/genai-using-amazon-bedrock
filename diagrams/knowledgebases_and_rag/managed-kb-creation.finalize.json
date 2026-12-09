@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:15:55.595Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/src/managed-kb-creation.json",
+    "sha256": "bbcc1a2ddc00ed2cae3727fdeec28ff266619789baabfacfdd6279108c8fa0e0",
+    "bytes": 10896
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+    "sha256": "b1b1173e3e71beb0542aabefb060ce891605166252d0103ec7e4e7b74f2bf02e",
+    "bytes": 967553
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/src/managed-kb-creation.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "bbcc1a2ddc00ed2cae3727fdeec28ff266619789baabfacfdd6279108c8fa0e0",
+          "bytes": 10896
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 24821,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/src/managed-kb-creation.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "6851b184-cc4b-4d63-903f-2260b2353d35",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/src/managed-kb-creation.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "specification": {
+          "sha256": "bbcc1a2ddc00ed2cae3727fdeec28ff266619789baabfacfdd6279108c8fa0e0",
+          "bytes": 10896
+        },
+        "artifact": {
+          "sha256": "b1b1173e3e71beb0542aabefb060ce891605166252d0103ec7e4e7b74f2bf02e",
+          "bytes": 967553
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 14
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 319,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "artifact": {
+          "sha256": "b1b1173e3e71beb0542aabefb060ce891605166252d0103ec7e4e7b74f2bf02e",
+          "bytes": 967553
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 2,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 6,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9.810126582278482,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1.437,
+            "routesOverSuggestedStretch": 1,
+            "minSegmentPx": 22,
+            "minInteriorSegmentPx": 22,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "create-kb",
+                  "from": "nb",
+                  "to": "kb",
+                  "label": "create_knowledge_base(roleArn)",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "create-ds",
+                  "from": "nb",
+                  "to": "ds",
+                  "label": "create_data_source",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "point": [
+                  575,
+                  132
+                ],
+                "sharedNode": "nb"
+              },
+              {
+                "left": {
+                  "id": "create-kb",
+                  "from": "nb",
+                  "to": "kb",
+                  "label": "create_knowledge_base(roleArn)",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "ds-bucket",
+                  "from": "ds",
+                  "to": "s3",
+                  "label": "bucketName",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  531,
+                  334
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "upload",
+                  "from": "nb",
+                  "to": "s3",
+                  "label": "create bucket, upload PDFs + sidecars",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "bends": 2,
+                "stretch": 1.437
+              },
+              {
+                "relationship": {
+                  "id": "create-kb",
+                  "from": "nb",
+                  "to": "kb",
+                  "label": "create_knowledge_base(roleArn)",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "bends": 4,
+                "stretch": 1.149,
+                "directCorridorBlockers": [
+                  {
+                    "id": "ds",
+                    "label": "Data source",
+                    "box": [
+                      537,
+                      304,
+                      210,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "ing",
+                    "label": "Ingestion job",
+                    "box": [
+                      570,
+                      176,
+                      144,
+                      60
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.059,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 816,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "download",
+              "from": "nb",
+              "to": "ir"
+            },
+            "minimumSourceTextPx": 10,
+            "minimumProjectedTextPx": 9.810126582278482,
+            "semanticTextCount": 31
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "6851b184-cc4b-4d63-903f-2260b2353d35"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 27,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "6851b184-cc4b-4d63-903f-2260b2353d35",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+          "sha256": "b1b1173e3e71beb0542aabefb060ce891605166252d0103ec7e4e7b74f2bf02e",
+          "bytes": 967553
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "managed-kb-creation.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:16:20.855Z",
+  "durationMs": 25260,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}
