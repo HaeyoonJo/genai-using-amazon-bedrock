@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bc0bcf6b-f8f2-44b5-93f3-ab2796311287",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-event-flow.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-event-flow.html",
+  "specification": {
+    "sha256": "49ecafaae03bfa27ce8c52da76c28435cc426c6f0fff5eb5a89cced85d77607e",
+    "bytes": 9170
+  },
+  "artifact": {
+    "sha256": "36126e315f00414866060219594114bf3dedf503c7305bac449152ffeab0d6e4",
+    "bytes": 953011
+  }
+}

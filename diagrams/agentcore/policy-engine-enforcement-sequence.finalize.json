@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "sequence",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:15:31.331Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/policy-engine-enforcement-sequence.json",
+    "sha256": "d5ba6cbab514994ac4d753ca56652f0b2f69d3f64a62372a89118cd23c6005ed",
+    "bytes": 8786
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+    "sha256": "7e806e85830a5d2214a17127114999970ca4386942202f981fd2d14a29d029ba",
+    "bytes": 949107
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "sequence",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/policy-engine-enforcement-sequence.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "d5ba6cbab514994ac4d753ca56652f0b2f69d3f64a62372a89118cd23c6005ed",
+          "bytes": 8786
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 616,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "sequence",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/policy-engine-enforcement-sequence.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "e1390725-56a8-4ef7-bb76-8f355ed28864",
+        "ok": true,
+        "command": "deliver",
+        "type": "sequence",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/policy-engine-enforcement-sequence.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "specification": {
+          "sha256": "d5ba6cbab514994ac4d753ca56652f0b2f69d3f64a62372a89118cd23c6005ed",
+          "bytes": 8786
+        },
+        "artifact": {
+          "sha256": "7e806e85830a5d2214a17127114999970ca4386942202f981fd2d14a29d029ba",
+          "bytes": 949107
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 7
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 313,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "artifact": {
+          "sha256": "7e806e85830a5d2214a17127114999970ca4386942202f981fd2d14a29d029ba",
+          "bytes": 949107
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 10,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 200.3,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "sequenceColumnSpace": {
+            "measured": true,
+            "columnFit": "spread",
+            "participantCount": 4,
+            "occupiedRight": 880,
+            "viewBoxLeft": 0,
+            "canvasWidth": 920,
+            "emptyRightPx": 40,
+            "emptyRightRatio": 0.043,
+            "typicalParticipantWidth": 175,
+            "reviewSuggested": false
+          },
+          "sequenceNoteBorders": [
+            {
+              "code": "sequence/note-segment-border",
+              "reviewSuggested": true,
+              "message": "Note on message \"check_warranty_status only\" ends at y=586, crossing its segment bottom y=575. Set /segments/2/to to 590 to keep the full note inside.",
+              "subject": {
+                "diagramType": "sequence",
+                "path": "/messages/8/note"
+              },
+              "evidence": {
+                "note": {
+                  "x": 168.5,
+                  "y": 574.5,
+                  "width": 158.09999999999997,
+                  "height": 10.625
+                },
+                "lines": 1,
+                "messageY": 565,
+                "segment": {
+                  "path": "/segments/2/to",
+                  "from": 430,
+                  "to": 575
+                },
+                "requiredTo": 590
+              },
+              "supportedFixes": [
+                "set /segments/2/to to 590"
+              ]
+            }
+          ],
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "nb"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 7,
+            "semanticTextCount": 30
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "e1390725-56a8-4ef7-bb76-8f355ed28864"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 28,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "e1390725-56a8-4ef7-bb76-8f355ed28864",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+          "sha256": "7e806e85830a5d2214a17127114999970ca4386942202f981fd2d14a29d029ba",
+          "bytes": 949107
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "policy-engine-enforcement-sequence.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:15:32.376Z",
+  "durationMs": 1044,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

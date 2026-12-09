@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a1a2e11c-dcd6-49fc-9ddd-52be52b5fb4e",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/gateway-identity-auth-sequence.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/gateway-identity-auth-sequence.html",
+  "specification": {
+    "sha256": "626939a95bac936c32949b1dc7eda81a9fabbcb24451eca5c560cf1b6318e982",
+    "bytes": 7947
+  },
+  "artifact": {
+    "sha256": "9624de0954178a5548a4bc1ae5ea26244a4f2038668774770e0a37a8f2c23fc0",
+    "bytes": 943537
+  }
+}

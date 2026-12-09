@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6851b184-cc4b-4d63-903f-2260b2353d35",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/src/managed-kb-creation.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+  "specification": {
+    "sha256": "bbcc1a2ddc00ed2cae3727fdeec28ff266619789baabfacfdd6279108c8fa0e0",
+    "bytes": 10896
+  },
+  "artifact": {
+    "sha256": "b1b1173e3e71beb0542aabefb060ce891605166252d0103ec7e4e7b74f2bf02e",
+    "bytes": 967553
+  }
+}

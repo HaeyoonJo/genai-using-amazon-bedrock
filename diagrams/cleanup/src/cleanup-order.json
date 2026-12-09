@@ -1,0 +1,574 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "What cleanup/01_cleanup.ipynb deletes, in order",
+    "subtitle": "cleanup/01_cleanup.ipynb가 삭제하는 항목과 순서",
+    "output": "diagrams/cleanup/cleanup-order.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "Selected by tag"
+        },
+        "frontend": {
+          "label": "AgentCore helper (skipped without lab_helpers)"
+        },
+        "backend": {
+          "label": "Name or prefix filter"
+        },
+        "security": {
+          "label": "No filter: every match"
+        },
+        "external": {
+          "label": "Environment check or script"
+        },
+        "database": {
+          "label": "Not deleted here"
+        }
+      }
+    },
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "lanes": [
+    {
+      "id": "first",
+      "label": "Gate, tag sweep, AgentCore helpers"
+    },
+    {
+      "id": "second",
+      "label": "Untagged sweeps"
+    },
+    {
+      "id": "third",
+      "label": "Local files, Strands, BDA, guardrails"
+    }
+  ],
+  "mainPath": [
+    "gate",
+    "tag",
+    "mem",
+    "gw",
+    "rt",
+    "sec"
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "lane": "first",
+      "col": 0,
+      "type": "external",
+      "label": "Import check",
+      "sublabel": "AGENTCORE_AVAILABLE",
+      "width": 120,
+      "explanation": "EN: Tries to import the AgentCore helpers from agentcore/lab_helpers. If the import fails, the flag is False and steps 3.1 to 3.4, 3.10 (helper part) and 3.12 print a skip message. Every other step still runs. KO: agentcore/lab_helpers에서 AgentCore 헬퍼를 import해 봅니다. 실패하면 플래그가 False가 되어 3.1~3.4, 3.10(헬퍼 부분), 3.12는 건너뛴다는 메시지만 출력합니다. 나머지 단계는 그대로 실행됩니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 56,
+          "end_line": 74,
+          "label": "optional import"
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "lane": "first",
+      "col": 1,
+      "type": "cloud",
+      "label": "2 · Tag sweep",
+      "sublabel": "app=pace_bootcamp",
+      "width": 120,
+      "explanation": "EN: Finds every ARN tagged app=pace_bootcamp (Resource Groups Tagging API) plus IAM roles carrying that tag, then deletes by type in a fixed order: guardrails, OpenSearch Serverless collections, knowledge bases, S3 buckets (emptied first), Lambda functions, IAM roles, IAM policies, DynamoDB tables, Bedrock agents, vector indexes, vector buckets. KO: 태그 app=pace_bootcamp가 붙은 모든 ARN(Resource Groups Tagging API)과 같은 태그의 IAM 롤을 찾아 고정된 순서로 유형별 삭제합니다. 순서는 guardrail, OpenSearch Serverless 컬렉션, knowledge base, S3 버킷(먼저 비움), Lambda, IAM 롤, IAM 정책, DynamoDB 테이블, Bedrock 에이전트, 벡터 인덱스, 벡터 버킷입니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 96,
+          "end_line": 108,
+          "label": "Step 2"
+        },
+        {
+          "path": "cleanup/cleanup_tagged_resources.py",
+          "line": 15,
+          "end_line": 38,
+          "label": "get_tagged_resources"
+        },
+        {
+          "path": "cleanup/cleanup_tagged_resources.py",
+          "line": 274,
+          "end_line": 293,
+          "label": "delete order"
+        }
+      ]
+    },
+    {
+      "id": "mem",
+      "lane": "first",
+      "col": 2,
+      "type": "frontend",
+      "label": "3.1 Memory",
+      "sublabel": "every memory",
+      "tag": "needs helpers",
+      "width": 120,
+      "explanation": "EN: agentcore_memory_cleanup lists AgentCore memories and deletes each one. No name filter. KO: agentcore_memory_cleanup이 AgentCore 메모리를 모두 조회해 하나씩 삭제합니다. 이름 필터는 없습니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 156,
+          "end_line": 160,
+          "label": "call"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 390,
+          "end_line": 431,
+          "label": "helper"
+        }
+      ]
+    },
+    {
+      "id": "gw",
+      "lane": "first",
+      "col": 3,
+      "type": "frontend",
+      "label": "3.2 Gateway",
+      "sublabel": "targets, then gateway",
+      "tag": "needs helpers",
+      "width": 120,
+      "explanation": "EN: gateway_target_cleanup deletes all targets of every gateway, waits 5 seconds, then deletes the gateway. KO: gateway_target_cleanup이 모든 게이트웨이의 타깃을 삭제하고 5초 대기한 뒤 게이트웨이를 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 184,
+          "end_line": 188,
+          "label": "call"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 433,
+          "end_line": 473,
+          "label": "helper"
+        }
+      ]
+    },
+    {
+      "id": "rt",
+      "lane": "first",
+      "col": 4,
+      "type": "frontend",
+      "label": "3.3 Runtime",
+      "sublabel": "runtimes, 1 ECR repo",
+      "tag": "needs helpers",
+      "width": 120,
+      "explanation": "EN: runtime_resource_cleanup deletes every AgentCore runtime and force-deletes ECR repositories whose name contains bedrock-agentcore-customer_support_agent. KO: runtime_resource_cleanup이 모든 AgentCore 런타임을 삭제하고 이름에 bedrock-agentcore-customer_support_agent가 포함된 ECR 저장소를 강제 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 212,
+          "end_line": 216,
+          "label": "call"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 475,
+          "end_line": 503,
+          "label": "helper"
+        }
+      ]
+    },
+    {
+      "id": "sec",
+      "lane": "first",
+      "col": 5,
+      "type": "frontend",
+      "label": "3.4 Security",
+      "sublabel": "SSM, Cognito, secret",
+      "tag": "needs helpers",
+      "width": 120,
+      "explanation": "EN: Deletes the SSM parameter /app/customersupport/agentcore/runtime_arn, the Cognito pool named in the customer-support secret (if it can be read), then that secret. KO: SSM 파라미터 /app/customersupport/agentcore/runtime_arn, customer-support 시크릿에 적힌 Cognito 풀(읽을 수 있는 경우), 그리고 해당 시크릿을 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 243,
+          "end_line": 260,
+          "label": "Step 3.4"
+        }
+      ]
+    },
+    {
+      "id": "vec",
+      "lane": "second",
+      "col": 0,
+      "type": "backend",
+      "label": "3.5 S3 Vectors",
+      "sublabel": "name prefixes",
+      "width": 120,
+      "explanation": "EN: Lists vector buckets and, for names containing pace-bootcamp- or strands-tutorial-, deletes each index and then the bucket. KO: 벡터 버킷을 조회하여 이름에 pace-bootcamp- 또는 strands-tutorial-이 포함된 것만 인덱스를 먼저, 그다음 버킷을 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 291,
+          "end_line": 319,
+          "label": "Step 3.5"
+        }
+      ]
+    },
+    {
+      "id": "runtimes",
+      "lane": "second",
+      "col": 1,
+      "type": "security",
+      "label": "3.6 Runtimes",
+      "sublabel": "all, unless DELETING",
+      "width": 120,
+      "explanation": "EN: Deletes every AgentCore runtime in the region that is not already DELETING. There is no name or tag filter, so runtimes from other projects go too. KO: 리전의 모든 AgentCore 런타임 중 이미 DELETING 상태가 아닌 것을 삭제합니다. 이름이나 태그 필터가 없어 다른 프로젝트의 런타임도 삭제됩니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 339,
+          "end_line": 351,
+          "label": "Step 3.6"
+        }
+      ]
+    },
+    {
+      "id": "ecr",
+      "lane": "second",
+      "col": 2,
+      "type": "backend",
+      "label": "3.7 ECR",
+      "sublabel": "name prefix",
+      "width": 120,
+      "explanation": "EN: Force-deletes ECR repositories whose name starts with bedrock-agentcore-mcp_server_agentcore; all other repositories are kept. KO: 이름이 bedrock-agentcore-mcp_server_agentcore로 시작하는 ECR 저장소만 강제 삭제하고 나머지는 유지합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 369,
+          "end_line": 378,
+          "label": "Step 3.7"
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "lane": "second",
+      "col": 3,
+      "type": "security",
+      "label": "3.8 Secrets",
+      "sublabel": "all, no recovery",
+      "width": 120,
+      "explanation": "EN: The comment says 'those starting with mcp_server', but the loop has no condition: every secret returned by list_secrets (first page only) is deleted with ForceDeleteWithoutRecovery=True. KO: 주석은 'mcp_server로 시작하는 것'이라고 하지만 반복문에 조건이 없습니다. list_secrets(첫 페이지만)가 반환한 모든 시크릿이 ForceDeleteWithoutRecovery=True로 삭제됩니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 396,
+          "end_line": 405,
+          "label": "Step 3.8"
+        }
+      ]
+    },
+    {
+      "id": "cb",
+      "lane": "second",
+      "col": 4,
+      "type": "backend",
+      "label": "3.9 CodeBuild",
+      "sublabel": "name prefix",
+      "width": 120,
+      "explanation": "EN: Prints every project name but deletes only those starting with bedrock-agentcore-. KO: 모든 프로젝트 이름을 출력하지만 bedrock-agentcore-로 시작하는 프로젝트만 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 423,
+          "end_line": 427,
+          "label": "Step 3.9"
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "lane": "second",
+      "col": 5,
+      "type": "backend",
+      "label": "3.10 Logs",
+      "sublabel": "prefix + helper",
+      "width": 120,
+      "explanation": "EN: With helpers available, deletes the log stream and group agents/customer-support-assistant-logs. Regardless of helpers, it then deletes every log group under the prefix /aws/bedrock-agentcore/. KO: 헬퍼가 있으면 agents/customer-support-assistant-logs 로그 스트림과 그룹을 삭제합니다. 헬퍼 유무와 관계없이 이어서 /aws/bedrock-agentcore/ 접두사의 모든 로그 그룹을 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 448,
+          "end_line": 466,
+          "label": "Step 3.10"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 505,
+          "end_line": 534,
+          "label": "helper"
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "lane": "third",
+      "col": 0,
+      "type": "frontend",
+      "label": "3.12 Local files",
+      "sublabel": "5 generated files",
+      "tag": "needs helpers",
+      "width": 120,
+      "explanation": "EN: In the agentcore directory, deletes Dockerfile, .dockerignore, .bedrock_agentcore.yaml, customer_support_agent.py and agent_runtime.py if present. KO: agentcore 디렉터리에서 Dockerfile, .dockerignore, .bedrock_agentcore.yaml, customer_support_agent.py, agent_runtime.py가 있으면 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 490,
+          "end_line": 497,
+          "label": "call"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 536,
+          "end_line": 558,
+          "label": "file list"
+        }
+      ]
+    },
+    {
+      "id": "strands",
+      "lane": "third",
+      "col": 1,
+      "type": "external",
+      "label": "3.13 Strands",
+      "sublabel": "cleanup.sh, 5 min cap",
+      "width": 120,
+      "explanation": "EN: If strands_agents/02-connecting-with-aws-services exists, runs bash cleanup.sh there (300 s timeout). The script deletes the restaurant knowledge base and the DynamoDB bookings table through prereqs/*.py --mode delete. KO: strands_agents/02-connecting-with-aws-services가 있으면 그곳에서 bash cleanup.sh를 실행합니다(제한 300초). 스크립트는 prereqs/*.py --mode delete로 레스토랑 knowledge base와 DynamoDB 예약 테이블을 삭제합니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 537,
+          "end_line": 553,
+          "label": "run script"
+        },
+        {
+          "path": "strands_agents/02-connecting-with-aws-services/cleanup.sh",
+          "line": 1,
+          "end_line": 7,
+          "label": "cleanup.sh"
+        }
+      ]
+    },
+    {
+      "id": "bda",
+      "lane": "third",
+      "col": 2,
+      "type": "backend",
+      "label": "3.14 BDA",
+      "sublabel": "projects, blueprints",
+      "width": 120,
+      "explanation": "EN: Deletes Data Automation projects and custom blueprints whose names match workshop patterns; AWS-managed blueprints are skipped. The bucket name pace-bootcamp-bda-bucket-<account>-<region> is computed and printed but never deleted in this step. KO: 이름이 워크숍 패턴과 일치하는 Data Automation 프로젝트와 커스텀 블루프린트를 삭제하며 AWS 관리형 블루프린트는 건너뜁니다. 버킷 이름은 계산해 출력만 하고 이 단계에서는 삭제하지 않습니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 608,
+          "label": "bucket name only"
+        },
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 618,
+          "end_line": 645,
+          "label": "projects"
+        },
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 661,
+          "end_line": 698,
+          "label": "blueprints"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "lane": "third",
+      "col": 3,
+      "type": "security",
+      "label": "3.15 Guardrails",
+      "sublabel": "all, up to 100",
+      "width": 120,
+      "explanation": "EN: Lists guardrails (maxResults=100) and deletes every one; the messages say 'workshop guardrails' but no name or tag is checked. KO: guardrail을 최대 100개 조회해 모두 삭제합니다. 메시지에는 'workshop guardrails'라고 되어 있지만 이름이나 태그를 확인하지 않습니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 738,
+          "end_line": 753,
+          "label": "Step 3.15"
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "lane": "third",
+      "col": 4,
+      "type": "database",
+      "label": "Left alone",
+      "sublabel": "see explanation",
+      "width": 120,
+      "explanation": "EN: Not deleted by this notebook: untagged resources that match no pattern (other ECR repos, CodeBuild projects, buckets); workshop-stack IAM roles (the intro says they are kept); AgentCore Policy engines from lab 7, because policy_engine_cleanup exists in lab_helpers/utils.py but is never imported or called; and CloudFormation stacks, which the final summary lists although no cell deletes them (there is no Step 3.11). KO: 이 노트북이 삭제하지 않는 것: 패턴에 맞지 않는 태그 없는 리소스(다른 ECR 저장소, CodeBuild 프로젝트, 버킷), 워크숍 스택의 IAM 롤(소개 글에 유지한다고 명시), 7번 랩의 AgentCore Policy 엔진(policy_engine_cleanup이 lab_helpers/utils.py에 있지만 import도 호출도 되지 않음), 그리고 최종 요약에는 나오지만 삭제하는 셀이 없는 CloudFormation 스택(3.11 단계 없음)입니다.",
+      "sources": [
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 56,
+          "end_line": 68,
+          "label": "imported helpers"
+        },
+        {
+          "path": "cleanup/01_cleanup.ipynb",
+          "line": 812,
+          "label": "CFN in summary"
+        },
+        {
+          "path": "agentcore/lab_helpers/utils.py",
+          "line": 566,
+          "label": "unused helper"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-gate-tag",
+      "from": "gate",
+      "to": "tag",
+      "role": "main"
+    },
+    {
+      "id": "e-tag-mem",
+      "from": "tag",
+      "to": "mem",
+      "role": "main"
+    },
+    {
+      "id": "e-mem-gw",
+      "from": "mem",
+      "to": "gw",
+      "role": "main"
+    },
+    {
+      "id": "e-gw-rt",
+      "from": "gw",
+      "to": "rt",
+      "role": "main"
+    },
+    {
+      "id": "e-rt-sec",
+      "from": "rt",
+      "to": "sec",
+      "role": "main"
+    },
+    {
+      "id": "e-sec-vec",
+      "from": "sec",
+      "to": "vec",
+      "label": "then untagged",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-vec-runtimes",
+      "from": "vec",
+      "to": "runtimes",
+      "role": "main"
+    },
+    {
+      "id": "e-runtimes-ecr",
+      "from": "runtimes",
+      "to": "ecr",
+      "role": "main"
+    },
+    {
+      "id": "e-ecr-secrets",
+      "from": "ecr",
+      "to": "secrets",
+      "role": "main"
+    },
+    {
+      "id": "e-secrets-cb",
+      "from": "secrets",
+      "to": "cb",
+      "role": "main"
+    },
+    {
+      "id": "e-cb-logs",
+      "from": "cb",
+      "to": "logs",
+      "role": "main"
+    },
+    {
+      "id": "e-logs-local",
+      "from": "logs",
+      "to": "local",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-local-strands",
+      "from": "local",
+      "to": "strands",
+      "role": "main"
+    },
+    {
+      "id": "e-strands-bda",
+      "from": "strands",
+      "to": "bda",
+      "role": "main"
+    },
+    {
+      "id": "e-bda-guard",
+      "from": "bda",
+      "to": "guard",
+      "role": "main"
+    },
+    {
+      "id": "e-guard-kept",
+      "from": "guard",
+      "to": "kept",
+      "label": "not covered",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Broader than the labels / 라벨보다 넓은 범위",
+      "items": [
+        "3.6, 3.8 and 3.15 delete everything they list, in the whole account and region / 3.6, 3.8, 3.15는 계정과 리전의 모든 항목을 삭제",
+        "3.8 uses ForceDeleteWithoutRecovery / 3.8은 복구 없이 즉시 삭제"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "When a lab was not run / 랩을 실행하지 않았다면",
+      "items": [
+        "Without lab_helpers, 3.1-3.4 and 3.12 are skipped / lab_helpers가 없으면 3.1~3.4, 3.12 건너뜀",
+        "Other steps list and find nothing, so they delete nothing / 나머지 단계는 대상이 없으면 삭제하지 않음",
+        "Each step catches its own errors and continues / 각 단계는 오류를 잡고 계속 진행"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Irreversible / 되돌릴 수 없음",
+      "items": [
+        "The notebook's own banner says the cleanup cannot be undone / 노트북 첫 셀에 되돌릴 수 없다고 명시",
+        "Check the console afterwards; anything untagged survives / 실행 후 콘솔 확인 필요"
+      ]
+    }
+  ]
+}

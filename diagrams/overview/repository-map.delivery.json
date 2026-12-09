@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "dbd66d4a-848e-46de-bcad-abfcd6818cee",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/src/repository-map.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/overview/repository-map.html",
+  "specification": {
+    "sha256": "eb50671dcbabe43af960e0cf24dfed1646673b25bf84093f1b8d5710c3ed8b87",
+    "bytes": 12693
+  },
+  "artifact": {
+    "sha256": "93cdafce213bbe48a1a065dc95269e0777374cc7f94e8d882d57f694cb4ef027",
+    "bytes": 982733
+  }
+}

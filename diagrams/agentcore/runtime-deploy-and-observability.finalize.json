@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:17:26.492Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+    "sha256": "ae4320250845cd0ea54d050abd0547ac172446745880d98f5c225c3e0d04859f",
+    "bytes": 15709
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+    "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+    "bytes": 961925
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "ae4320250845cd0ea54d050abd0547ac172446745880d98f5c225c3e0d04859f",
+          "bytes": 15709
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 865,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "workflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "cfb2411c-2755-42ab-b041-f466455dac1a",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "specification": {
+          "sha256": "ae4320250845cd0ea54d050abd0547ac172446745880d98f5c225c3e0d04859f",
+          "bytes": 15709
+        },
+        "artifact": {
+          "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+          "bytes": 961925
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 22
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 315,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "artifact": {
+          "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+          "bytes": 961925
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 51.9,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.1225000000000005,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 58,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "tel"
+            },
+            "minimumSourceTextPx": 7.9,
+            "minimumProjectedTextPx": 6.1225000000000005,
+            "semanticTextCount": 32
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "cfb2411c-2755-42ab-b041-f466455dac1a"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 26,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "cfb2411c-2755-42ab-b041-f466455dac1a",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+          "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+          "bytes": 961925
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "runtime-deploy-and-observability.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:17:27.785Z",
+  "durationMs": 1292,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

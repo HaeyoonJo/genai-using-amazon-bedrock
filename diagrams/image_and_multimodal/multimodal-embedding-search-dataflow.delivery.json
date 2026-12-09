@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b2cc4990-28b3-4918-b7be-3abb52f3cb82",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/src/multimodal-embedding-search-dataflow.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+  "specification": {
+    "sha256": "dc7ec0b1bc11f57c1802e6f8f3688483d6e9dd02ade80470522eadaf658e0edd",
+    "bytes": 10708
+  },
+  "artifact": {
+    "sha256": "ba66c6754ddce1f3312661476edfbf23de7eb106309ee2e9c6f864726c6db36d",
+    "bytes": 948982
+  }
+}

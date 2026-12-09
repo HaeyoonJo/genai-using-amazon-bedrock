@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:15:40.778Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-voice-app.json",
+    "sha256": "80dd154bd0377a99451a5ff2de9f9de699f9defa9d56d057365cce18ab4208bd",
+    "bytes": 17109
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+    "sha256": "62c5daf12c70f482d86c3e6261d56d0c2890c4cb1c129f66783c19158e1da0d6",
+    "bytes": 982730
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-voice-app.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "80dd154bd0377a99451a5ff2de9f9de699f9defa9d56d057365cce18ab4208bd",
+          "bytes": 17109
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 4476,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-voice-app.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "053635d6-4e6c-4716-ae56-fc16b71c2155",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/src/nova-sonic-voice-app.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "specification": {
+          "sha256": "80dd154bd0377a99451a5ff2de9f9de699f9defa9d56d057365cce18ab4208bd",
+          "bytes": 17109
+        },
+        "artifact": {
+          "sha256": "62c5daf12c70f482d86c3e6261d56d0c2890c4cb1c129f66783c19158e1da0d6",
+          "bytes": 982730
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 24
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 344,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "artifact": {
+          "sha256": "62c5daf12c70f482d86c3e6261d56d0c2890c4cb1c129f66783c19158e1da0d6",
+          "bytes": 982730
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 10,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.641741988496302,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 30.3,
+            "minInteriorSegmentPx": 140,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.056,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 864,
+            "typicalNodeHeight": 72,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "client-ws",
+              "from": "client",
+              "to": "ws"
+            },
+            "minimumSourceTextPx": 10,
+            "minimumProjectedTextPx": 7.641741988496302,
+            "semanticTextCount": 42
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "053635d6-4e6c-4716-ae56-fc16b71c2155"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 26,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "053635d6-4e6c-4716-ae56-fc16b71c2155",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html",
+          "sha256": "62c5daf12c70f482d86c3e6261d56d0c2890c4cb1c129f66783c19158e1da0d6",
+          "bytes": 982730
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "nova-sonic-voice-app.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/speech_to_speech/nova-sonic-voice-app.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:15:45.721Z",
+  "durationMs": 4942,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

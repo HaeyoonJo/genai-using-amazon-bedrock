@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:17:47.210Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/src/multimodal-embedding-search-dataflow.json",
+    "sha256": "dc7ec0b1bc11f57c1802e6f8f3688483d6e9dd02ade80470522eadaf658e0edd",
+    "bytes": 10708
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+    "sha256": "ba66c6754ddce1f3312661476edfbf23de7eb106309ee2e9c6f864726c6db36d",
+    "bytes": 948982
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/src/multimodal-embedding-search-dataflow.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "dc7ec0b1bc11f57c1802e6f8f3688483d6e9dd02ade80470522eadaf658e0edd",
+          "bytes": 10708
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 609,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/src/multimodal-embedding-search-dataflow.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "b2cc4990-28b3-4918-b7be-3abb52f3cb82",
+        "ok": true,
+        "command": "deliver",
+        "type": "dataflow",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/src/multimodal-embedding-search-dataflow.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "specification": {
+          "sha256": "dc7ec0b1bc11f57c1802e6f8f3688483d6e9dd02ade80470522eadaf658e0edd",
+          "bytes": 10708
+        },
+        "artifact": {
+          "sha256": "ba66c6754ddce1f3312661476edfbf23de7eb106309ee2e9c6f864726c6db36d",
+          "bytes": 948982
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 13
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 312,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "artifact": {
+          "sha256": "ba66c6754ddce1f3312661476edfbf23de7eb106309ee2e9c6f864726c6db36d",
+          "bytes": 948982
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 12,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.078431372549019,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 23.5,
+            "minInteriorSegmentPx": 105,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "desc"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 6.078431372549019,
+            "semanticTextCount": 27
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "b2cc4990-28b3-4918-b7be-3abb52f3cb82"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 25,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "b2cc4990-28b3-4918-b7be-3abb52f3cb82",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+          "sha256": "ba66c6754ddce1f3312661476edfbf23de7eb106309ee2e9c6f864726c6db36d",
+          "bytes": 948982
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "multimodal-embedding-search-dataflow.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:17:48.252Z",
+  "durationMs": 1042,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

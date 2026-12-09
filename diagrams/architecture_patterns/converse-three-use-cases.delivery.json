@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0537c2f9-e410-4719-b6ab-e20fc1c461e5",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/src/converse-three-use-cases.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+  "specification": {
+    "sha256": "7fd652b49b7bf662c5036dad9b65291ae86961a9fba3f07d58bf6a8e2c8dee1b",
+    "bytes": 8544
+  },
+  "artifact": {
+    "sha256": "963530c6206360c212f52b578cb8575186e2389de768c6234dc8c6200d957f62",
+    "bytes": 951577
+  }
+}

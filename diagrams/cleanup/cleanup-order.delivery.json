@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e00fa7e4-5c84-45e3-8cb1-aadfebdb5187",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/cleanup/src/cleanup-order.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/cleanup/cleanup-order.html",
+  "specification": {
+    "sha256": "e5a1825f012321d5ab799ab8bf6b32525f4d6178fb1db796a12f9665ae80be41",
+    "bytes": 19710
+  },
+  "artifact": {
+    "sha256": "0f12987fda4b5f2082b33d41f16c7f8454a47378d4be95af88f38c3c4b84f1cd",
+    "bytes": 970408
+  }
+}

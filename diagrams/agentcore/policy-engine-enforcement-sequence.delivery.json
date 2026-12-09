@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e1390725-56a8-4ef7-bb76-8f355ed28864",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/policy-engine-enforcement-sequence.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/policy-engine-enforcement-sequence.html",
+  "specification": {
+    "sha256": "d5ba6cbab514994ac4d753ca56652f0b2f69d3f64a62372a89118cd23c6005ed",
+    "bytes": 8786
+  },
+  "artifact": {
+    "sha256": "7e806e85830a5d2214a17127114999970ca4386942202f981fd2d14a29d029ba",
+    "bytes": 949107
+  }
+}

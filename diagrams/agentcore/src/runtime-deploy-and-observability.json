@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "AgentCore Runtime: deploy, invoke, observe, evaluate (Labs 4-5)",
+    "subtitle": "AgentCore Runtime 배포 → 호출 → 관측 → 평가 (Lab 4~5)",
+    "locale": "en",
+    "output": "diagrams/agentcore/runtime-deploy-and-observability.html",
+    "quality_profile": "showcase",
+    "legend": { "mode": "hidden" },
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "lanes": [
+    { "id": "nb", "label": "Notebook (lab 4)" },
+    { "id": "build", "label": "Toolkit build (CodeBuild + ECR)" },
+    { "id": "rt", "label": "AgentCore Runtime" },
+    { "id": "obs", "label": "Observability + evaluation" }
+  ],
+  "phases": [
+    { "id": "author", "label": "Author + configure", "fromCol": 0, "toCol": 1 },
+    { "id": "ship", "label": "Build + start", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "serve", "label": "Invoke + observe", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["w", "c", "l", "cb", "ecr", "ctn", "jwt", "ag"],
+  "nodes": [
+    {
+      "id": "w", "lane": "nb", "col": 0, "type": "backend", "label": "Write entrypoint", "sublabel": "%%writefile", "tag": "lab4_runtime.py",
+      "explanation": "EN: The notebook writes lab_helpers/lab4_runtime.py with %%writefile. It wraps the agent in BedrockAgentCoreApp (a handler marked @app.entrypoint that reads payload['prompt']) and ends with app.run(). Throttling and ServiceUnavailable errors are retried every 5 s for up to 30 s. KO: 노트북이 %%writefile로 lab_helpers/lab4_runtime.py를 만듭니다. 에이전트를 BedrockAgentCoreApp으로 감싸고, @app.entrypoint 핸들러가 payload['prompt']를 읽으며 app.run()으로 끝납니다. 스로틀링/ServiceUnavailable 오류는 5초 간격으로 최대 30초 재시도합니다.",
+      "sources": [{ "path": "agentcore/lab_helpers/lab4_runtime.py", "line": 23, "end_line": 65, "label": "entrypoint + retry" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 137, "end_line": 140, "label": "%%writefile cell" }]
+    },
+    {
+      "id": "c", "lane": "nb", "col": 1, "type": "backend", "label": "Runtime.configure", "sublabel": "toolkit config", "tag": "auto_create_ecr",
+      "explanation": "EN: configure() receives the entrypoint, the pre-provisioned execution role (looked up, not created), auto_create_ecr=True, requirements-agent.txt, agent_name 'customer_support_agent' and a customJWTAuthorizer bound to the Cognito app client and discovery URL. The saved run shows it writing .bedrock_agentcore.yaml, the Dockerfile and .dockerignore. KO: configure()는 엔트리포인트, 미리 준비된 실행 역할(생성이 아니라 조회), auto_create_ecr=True, requirements-agent.txt, agent_name 'customer_support_agent', 그리고 Cognito 앱 클라이언트·디스커버리 URL에 묶인 customJWTAuthorizer를 받습니다. 저장된 실행 결과에는 .bedrock_agentcore.yaml, Dockerfile, .dockerignore 생성이 보입니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 373, "end_line": 392, "label": "configure call" }, { "path": "agentcore/lab_helpers/utils.py", "line": 363, "end_line": 382, "label": "execution role lookup" }]
+    },
+    {
+      "id": "l", "lane": "nb", "col": 2, "type": "backend", "label": "Runtime.launch", "sublabel": "cloud deploy", "tag": "ARN to SSM",
+      "explanation": "EN: launch() starts the cloud deployment (the notebook text says it creates a CodeBuild pipeline, the ECR repository and the Runtime components). The returned agent ARN is saved to SSM at /app/customersupport/agentcore/runtime_arn, which lab 5 reads later. KO: launch()가 클라우드 배포를 시작합니다(노트북 설명: CodeBuild 파이프라인, ECR 리포지토리, Runtime 구성요소 생성). 반환된 에이전트 ARN은 SSM(/app/customersupport/agentcore/runtime_arn)에 저장되고, Lab 5가 이를 읽습니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 403, "end_line": 404, "label": "what launch creates" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 510, "end_line": 517, "label": "launch + SSM" }]
+    },
+    {
+      "id": "cb", "lane": "build", "col": 2, "type": "cloud", "label": "CodeBuild", "sublabel": "ARM64 image build", "tag": "no local Docker",
+      "explanation": "EN: The saved run prints 'Default deployment uses CodeBuild (no container engine needed)', then creates a CodeBuild project and an S3 source bucket and builds the image for ARM64 (the saved run reports about 40 seconds). It builds from the committed Dockerfile and requirements-agent.txt. KO: 저장된 실행 결과에 'CodeBuild로 배포(컨테이너 엔진 불필요)'가 출력되고, CodeBuild 프로젝트와 S3 소스 버킷을 만든 뒤 ARM64 이미지를 빌드합니다(저장된 실행에서 약 40초). 커밋된 Dockerfile과 requirements-agent.txt로 빌드합니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 429, "end_line": 472, "label": "saved CodeBuild output" }, { "path": "agentcore/Dockerfile", "line": 1, "end_line": 19, "label": "image recipe" }]
+    },
+    {
+      "id": "ecr", "lane": "build", "col": 3, "type": "database", "label": "ECR image", "sublabel": "bedrock-agentcore-<agent>", "tag": "timestamp tag",
+      "explanation": "EN: With auto_create_ecr=True the toolkit creates the repository bedrock-agentcore-customer_support_agent when it is missing; CodeBuild pushes a timestamp-tagged image there. KO: auto_create_ecr=True이면 툴킷이 bedrock-agentcore-customer_support_agent 리포지토리가 없을 때 만들고, CodeBuild가 타임스탬프 태그 이미지를 푸시합니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 431, "end_line": 447, "label": "saved ECR output" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 490, "end_line": 493, "label": "image tag" }]
+    },
+    {
+      "id": "ctn", "lane": "rt", "col": 3, "type": "cloud", "label": "Container start", "sublabel": "opentelemetry-instrument", "tag": "port 8080",
+      "explanation": "EN: The image's CMD is opentelemetry-instrument python -m lab_helpers.lab4_runtime, so the OpenTelemetry distro wraps the Python process; no tracing code lives in the agent file. The Dockerfile installs requirements-agent.txt, then aws-opentelemetry-distro==0.12.2, and runs as non-root user bedrock_agentcore. KO: 이미지의 CMD는 opentelemetry-instrument python -m lab_helpers.lab4_runtime이며, OpenTelemetry 디스트로가 파이썬 프로세스를 감쌉니다. 에이전트 코드에는 트레이싱 코드가 없습니다. Dockerfile은 requirements-agent.txt를 설치한 뒤 aws-opentelemetry-distro==0.12.2를 설치하고, 비루트 사용자 bedrock_agentcore로 실행합니다.",
+      "sources": [{ "path": "agentcore/Dockerfile", "line": 17, "end_line": 43, "label": "install + CMD" }]
+    },
+    {
+      "id": "jwt", "lane": "rt", "col": 4, "type": "security", "label": "Endpoint + JWT auth", "sublabel": "Cognito access token", "tag": "READY first",
+      "explanation": "EN: The notebook polls the endpoint status every 10 s until READY or a failed state. Inbound auth was configured with customJWTAuthorizer (allowedClients = the Cognito client id, discoveryUrl). Invocation passes the Cognito bearer token and a session id. KO: 노트북은 엔드포인트 상태가 READY 또는 실패 상태가 될 때까지 10초마다 조회합니다. 인바운드 인증은 customJWTAuthorizer(allowedClients = Cognito 클라이언트 id, discoveryUrl)로 설정되어 있고, 호출 시 Cognito 베어러 토큰과 세션 id를 전달합니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 385, "end_line": 390, "label": "authorizer config" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 704, "end_line": 712, "label": "READY poll" }]
+    },
+    {
+      "id": "ag", "lane": "rt", "col": 5, "type": "backend", "label": "Strands agent", "sublabel": "3 local tools + Memory hooks", "tag": "no Gateway tools",
+      "explanation": "EN: invoke(payload) calls agent(payload['prompt']) and returns the first text block of the reply. The deployed agent is built with tools=[get_return_policy, get_product_info, get_technical_support] and hooks=[memory_hooks] only: no web_search and no AgentCore Gateway (MCP) tools, so lab 3's Gateway tools do not ship with it. It reads the memory id from SSM at import. KO: invoke(payload)는 agent(payload['prompt'])를 호출하고 응답의 첫 텍스트 블록을 반환합니다. 배포된 에이전트는 tools=[get_return_policy, get_product_info, get_technical_support]와 hooks=[memory_hooks]만 가집니다. web_search와 AgentCore Gateway(MCP) 도구는 없으므로 Lab 3의 Gateway 도구는 함께 배포되지 않습니다. 메모리 id는 import 시점에 SSM에서 읽습니다.",
+      "sources": [{ "path": "agentcore/lab_helpers/lab4_runtime.py", "line": 34, "end_line": 49, "label": "agent definition" }, { "path": "agentcore/lab_helpers/lab4_runtime.py", "line": 55, "end_line": 62, "label": "entrypoint" }]
+    },
+    {
+      "id": "inv", "lane": "nb", "col": 4, "type": "external", "label": "Invoke", "sublabel": "prompt + token + session", "tag": "Cognito token",
+      "explanation": "EN: The notebook gets a bearer token with reauthenticate_user and calls agentcore_runtime.invoke({'prompt': ...}, bearer_token=..., session_id=...). It reuses one session id for two turns, then a new session id for a third query. KO: 노트북은 reauthenticate_user로 베어러 토큰을 받아 agentcore_runtime.invoke({'prompt': ...}, bearer_token=..., session_id=...)를 호출합니다. 두 턴에는 같은 세션 id를, 세 번째 질의에는 새 세션 id를 사용합니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 760, "end_line": 777, "label": "invoke cell" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 860, "end_line": 867, "label": "new session" }]
+    },
+    {
+      "id": "tel", "lane": "obs", "col": 4, "type": "messagebus", "label": "CloudWatch GenAI", "sublabel": "traces, metrics, logs", "tag": "Transaction Search",
+      "explanation": "EN: Telemetry from the instrumented container reaches CloudWatch GenAI Observability. The notebook says CloudWatch Transaction Search must be enabled to see traces. In the saved run, trace delivery setup printed a ValidationException warning (X-Ray destination still PENDING), so the console may lag behind the first invocation. KO: 계측된 컨테이너의 텔레메트리가 CloudWatch GenAI Observability로 전달됩니다. 트레이스를 보려면 CloudWatch Transaction Search를 켜야 한다고 노트북이 안내합니다. 저장된 실행에서는 트레이스 전달 설정 중 ValidationException 경고(X-Ray 대상 PENDING)가 출력되어, 첫 호출 직후에는 콘솔 반영이 늦을 수 있습니다.",
+      "sources": [{ "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 44, "end_line": 48, "label": "observability prose" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 63, "end_line": 63, "label": "Transaction Search" }, { "path": "agentcore/lab-04-agentcore-runtime.ipynb", "line": 476, "end_line": 486, "label": "saved warning" }]
+    },
+    {
+      "id": "ev", "lane": "obs", "col": 5, "type": "backend", "label": "Online evaluation", "sublabel": "sampling_rate=100", "tag": "3 built-in",
+      "explanation": "EN: Lab 5 reads the runtime ARN from SSM, takes the agent id from it, and calls create_online_config with sampling_rate=100 (demo value) and the evaluators Builtin.GoalSuccessRate, Builtin.Correctness and Builtin.ToolSelectionAccuracy, using a pre-provisioned evaluation role read from SSM. Scores appear in the AgentCore Observability console after a few minutes. KO: Lab 5는 SSM에서 런타임 ARN을 읽어 에이전트 id를 얻고, sampling_rate=100(데모 값)과 Builtin.GoalSuccessRate, Builtin.Correctness, Builtin.ToolSelectionAccuracy 평가기로 create_online_config를 호출합니다. 평가 역할은 SSM에서 읽는 미리 준비된 역할이며, 점수는 몇 분 뒤 AgentCore Observability 콘솔에 나타납니다.",
+      "sources": [{ "path": "agentcore/lab-05-agentcore-evals.ipynb", "line": 155, "end_line": 160, "label": "agent id from SSM" }, { "path": "agentcore/lab-05-agentcore-evals.ipynb", "line": 195, "end_line": 212, "label": "online config" }]
+    }
+  ],
+  "edges": [
+    { "id": "e-w-c", "from": "w", "to": "c", "label": "entrypoint file", "variant": "emphasis", "role": "main" },
+    { "id": "e-c-l", "from": "c", "to": "l", "label": "Dockerfile + yaml", "variant": "emphasis", "role": "main" },
+    { "id": "e-l-cb", "from": "l", "to": "cb", "label": "start build", "variant": "emphasis", "role": "main" },
+    { "id": "e-cb-ecr", "from": "cb", "to": "ecr", "label": "push image", "variant": "emphasis", "role": "main" },
+    { "id": "e-ecr-ctn", "from": "ecr", "to": "ctn", "label": "run image", "variant": "emphasis", "role": "main" },
+    { "id": "e-ctn-jwt", "from": "ctn", "to": "jwt", "label": "endpoint READY", "variant": "emphasis", "role": "main" },
+    { "id": "e-inv-jwt", "from": "inv", "to": "jwt", "label": "bearer token", "variant": "security", "role": "branch" },
+    { "id": "e-jwt-ag", "from": "jwt", "to": "ag", "label": "payload.prompt", "variant": "emphasis", "role": "main" },
+    { "id": "e-ctn-tel", "from": "ctn", "to": "tel", "label": "OTel telemetry", "variant": "dashed", "role": "async" },
+    { "id": "e-tel-ev", "from": "tel", "to": "ev", "label": "sampled sessions", "variant": "dashed", "role": "async" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "What actually ships · 실제 배포 내용",
+      "items": [
+        "EN: tools=[get_return_policy, get_product_info, get_technical_support] plus hooks=[memory_hooks]. No web_search, no Gateway MCP tools (lab4_runtime.py lines 44-49).",
+        "KO: 도구 3개와 Memory 훅만 배포됩니다. web_search와 Gateway MCP 도구는 없습니다.",
+        "EN: Memory hooks use the constant actor customer_001 and a SESSION_ID created at import; the runtime session id is not passed to them.",
+        "KO: Memory 훅은 상수 액터 customer_001과 import 시점의 SESSION_ID를 쓰며, 런타임 세션 id는 전달되지 않습니다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Observability wiring · 관측 구성",
+      "items": [
+        "EN: CMD wraps the process with opentelemetry-instrument; the agent code has no tracing calls.",
+        "KO: CMD가 프로세스를 opentelemetry-instrument로 감싸며, 에이전트 코드에는 트레이싱 호출이 없습니다.",
+        "EN: requirements-agent.txt pins aws-opentelemetry-distro==0.19.0, but the Dockerfile installs ==0.12.2 afterwards, so the later install decides the version.",
+        "KO: requirements-agent.txt는 0.19.0을 고정하지만 Dockerfile이 이후 ==0.12.2를 설치하므로 나중 설치가 버전을 결정합니다."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Lab 5 evaluation · Lab 5 평가",
+      "items": [
+        "EN: 100% sampling is a demo value; the notebook suggests 10-20% for real traffic.",
+        "KO: 100% 샘플링은 데모 값이며, 실제 트래픽에는 10~20%를 권장합니다.",
+        "EN: Evaluation needs traces, so invoke the agent first; results may take a few minutes."
+      ]
+    }
+  ]
+}

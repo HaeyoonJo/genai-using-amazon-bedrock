@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Creating a managed Knowledge Base (notebook 01)",
+    "subtitle": "관리형 Knowledge Base 생성 구조 (노트북 01)",
+    "output": "diagrams/knowledgebases_and_rag/managed-kb-creation.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "ir", "type": "external", "label": "Amazon IR site", "sublabel": "4 shareholder letters (PDF)",
+      "explanation": "EN: The public source of the four Amazon shareholder letters (2019 to 2022). The notebook downloads each PDF with urlretrieve if it is not already in ./data/. KO: Amazon 주주서한 4편(2019~2022)의 공개 출처입니다. 노트북은 ./data/에 파일이 없을 때 urlretrieve로 PDF를 내려받습니다.",
+      "sources": [{ "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 249, "end_line": 259, "label": "documents + urlretrieve" }]
+    },
+    {
+      "id": "nb", "type": "frontend", "label": "Notebook 01", "sublabel": "boto3 clients, one region",
+      "explanation": "EN: Orchestrates every step with three boto3 clients (bedrock-agent, s3, ssm) in AWS_REGION (default us-east-1). It writes a <file>.metadata.json sidecar next to each PDF (document_type, year as a number), uploads the folder, then creates the knowledge base, data source and ingestion job in that order, waiting for each status. KO: boto3 클라이언트 3개(bedrock-agent, s3, ssm)로 AWS_REGION(기본 us-east-1)에서 모든 단계를 진행합니다. 각 PDF 옆에 <file>.metadata.json 사이드카(document_type, 숫자형 year)를 쓰고 폴더를 업로드한 뒤 knowledge base, 데이터 소스, 수집 작업을 순서대로 만들며 각 상태를 기다립니다.",
+      "sources": [
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 84, "end_line": 94, "label": "clients + names" },
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 256, "end_line": 263, "label": "write sidecars" }
+      ]
+    },
+    {
+      "id": "ssm", "type": "cloud", "label": "SSM parameter", "sublabel": "/bootcamp/knowledge-base/role-arn",
+      "explanation": "EN: Holds the ARN of the pre-provisioned service role. If the parameter is missing the notebook stops with a RuntimeError that names the lab stack that should have created it. KO: 미리 만들어 둔 서비스 롤의 ARN을 담고 있습니다. 파라미터가 없으면 노트북이 이를 만들어야 하는 랩 스택 이름과 함께 RuntimeError로 중단됩니다.",
+      "sources": [{ "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 147, "end_line": 157, "label": "read role ARN" }]
+    },
+    {
+      "id": "role", "type": "security", "label": "KB service role", "sublabel": "BootcampKnowledgeBaseRole",
+      "explanation": "EN: Pre-provisioned in the workshop account. Trust policy: bedrock.amazonaws.com with aws:SourceAccount and an aws:SourceArn of knowledge-base/* (confused-deputy protection). Permissions: s3:ListBucket and s3:GetObject on buckets named bedrock-kb-<account>-*. With the managed embedding model it needs nothing else. KO: 워크숍 계정에 미리 만들어져 있습니다. 신뢰 정책은 bedrock.amazonaws.com이며 aws:SourceAccount와 knowledge-base/* 형태의 aws:SourceArn 조건으로 confused deputy를 막습니다. 권한은 bedrock-kb-<account>-* 버킷에 대한 s3:ListBucket, s3:GetObject뿐이며, 관리형 임베딩 모델에서는 다른 권한이 필요 없습니다.",
+      "sources": [{ "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 115, "end_line": 129, "label": "role policy" }]
+    },
+    {
+      "id": "s3", "type": "database", "label": "S3 source bucket", "sublabel": "bedrock-kb-<acct>-<region>-<n>",
+      "explanation": "EN: Created by the notebook (tagged) with a name that must keep the bedrock-kb-<account>- prefix, because the service role can only read that pattern. It holds the four PDFs and their .metadata.json sidecars, uploaded flat by file name. KO: 노트북이 태그와 함께 만드는 버킷이며, 서비스 롤이 이 패턴만 읽을 수 있으므로 이름이 bedrock-kb-<account>- 접두사를 유지해야 합니다. PDF 4개와 .metadata.json 사이드카가 파일명 그대로 평면 구조로 업로드됩니다.",
+      "sources": [
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 183, "end_line": 195, "label": "create bucket" },
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 296, "end_line": 302, "label": "upload_directory" }
+      ]
+    },
+    {
+      "id": "kb", "type": "database", "label": "Managed Knowledge Base", "sublabel": "type MANAGED",
+      "explanation": "EN: Created with type MANAGED and embeddingModelType MANAGED; that is the whole configuration. The service owns parsing, chunking, the embedding model, the vector store and reranking. The notebook polls get_knowledge_base until the status is ACTIVE and raises on FAILED. KO: type MANAGED, embeddingModelType MANAGED가 설정의 전부입니다. 파싱, 청킹, 임베딩 모델, 벡터 저장소, 재순위화는 서비스가 소유합니다. 노트북은 get_knowledge_base를 상태가 ACTIVE가 될 때까지 폴링하고 FAILED이면 예외를 발생시킵니다.",
+      "sources": [
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 352, "end_line": 369, "label": "create_knowledge_base" },
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 390, "end_line": 397, "label": "wait ACTIVE" }
+      ]
+    },
+    {
+      "id": "ds", "type": "cloud", "label": "Data source", "sublabel": "MANAGED_KNOWLEDGE_BASE_CONNECTOR",
+      "explanation": "EN: A connector-style data source with connectorParameters type S3 and version 1, naming the bucket and its owner account. Sidecar files next to the documents are picked up automatically. The notebook waits until it moves from CREATING to AVAILABLE. KO: connectorParameters가 type S3, version 1이며 버킷 이름과 소유 계정을 지정하는 커넥터형 데이터 소스입니다. 문서 옆의 사이드카 파일은 자동으로 인식됩니다. 노트북은 CREATING에서 AVAILABLE이 될 때까지 기다립니다.",
+      "sources": [
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 438, "end_line": 458, "label": "create_data_source" },
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 479, "end_line": 486, "label": "wait AVAILABLE" }
+      ]
+    },
+    {
+      "id": "ing", "type": "backend", "label": "Ingestion job", "sublabel": "sync, 3 to 16 min",
+      "explanation": "EN: start_ingestion_job reads the data source, parses and chunks each document, embeds the chunks and writes them with their metadata attributes into the managed store. The notebook retries on validation or conflict errors, then polls until COMPLETE and raises on FAILED or STOPPED. KO: start_ingestion_job은 데이터 소스를 읽어 각 문서를 파싱, 청킹하고 임베딩한 뒤 메타데이터 속성과 함께 관리형 저장소에 기록합니다. 노트북은 검증, 충돌 오류 시 재시도하고 COMPLETE가 될 때까지 폴링하며 FAILED 또는 STOPPED이면 예외를 발생시킵니다.",
+      "sources": [
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 530, "end_line": 537, "label": "start_ingestion" },
+        { "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 569, "end_line": 580, "label": "wait COMPLETE" }
+      ]
+    },
+    {
+      "id": "nb02", "type": "frontend", "label": "Notebook 02", "sublabel": "loads kb_id",
+      "explanation": "EN: Notebook 01 ends with %store kb_id; notebook 02 reads it with %store -r kb_id and queries the knowledge base. KO: 노트북 01은 %store kb_id로 끝나고, 노트북 02가 %store -r kb_id로 이를 읽어 knowledge base를 조회합니다.",
+      "sources": [{ "path": "knowledgebases_and_rag/01_create_managed_knowledge_base.ipynb", "line": 599, "end_line": 601, "label": "%store kb_id" }]
+    }
+  ],
+  "connections": [
+    { "id": "download", "from": "nb", "to": "ir", "label": "download PDFs" },
+    { "id": "upload", "from": "nb", "to": "s3", "label": "create bucket, upload PDFs + sidecars", "variant": "emphasis" },
+    { "id": "read-role", "from": "nb", "to": "ssm", "label": "get_parameter" },
+    { "id": "create-kb", "from": "nb", "to": "kb", "label": "create_knowledge_base(roleArn)", "variant": "emphasis" },
+    { "id": "assume", "from": "kb", "to": "role", "label": "assumes", "variant": "security" },
+    { "id": "role-reads", "from": "role", "to": "s3", "label": "ListBucket, GetObject", "variant": "security" },
+    { "id": "create-ds", "from": "nb", "to": "ds", "label": "create_data_source" },
+    { "id": "ds-attached", "from": "ds", "to": "kb", "label": "attached to" },
+    { "id": "ds-bucket", "from": "ds", "to": "s3", "label": "bucketName" },
+    { "id": "start-ingest", "from": "nb", "to": "ing", "label": "start, poll COMPLETE" },
+    { "id": "ingest-reads", "from": "ing", "to": "ds", "label": "reads documents" },
+    { "id": "ingest-writes", "from": "ing", "to": "kb", "label": "chunks + metadata", "variant": "dashed" },
+    { "id": "store-id", "from": "nb", "to": "nb02", "label": "%store kb_id", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Order of waits / 대기 순서",
+      "items": [
+        "KB ACTIVE, then data source AVAILABLE, then ingestion COMPLETE / KB, 데이터 소스, 수집 순서로 대기",
+        "Ingestion cannot start before the data source is available / 데이터 소스가 준비되어야 수집 시작"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Naming constraint / 이름 제약",
+      "items": [
+        "Bucket must start bedrock-kb-<account>- or the role cannot read it / 버킷 이름 접두사가 틀리면 롤이 읽을 수 없음",
+        "SSM parameter missing means the lab stack is not deployed / SSM 파라미터가 없으면 랩 스택 미배포"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Managed vs self-managed / 관리형 vs 자체 관리",
+      "items": [
+        "No vector store, index mapping or embedding model to configure / 벡터 저장소, 인덱스, 임베딩 모델 설정 불필요",
+        "Agentic retrieval needs a managed KB / 에이전틱 검색은 관리형 KB 필요"
+      ]
+    }
+  ]
+}
