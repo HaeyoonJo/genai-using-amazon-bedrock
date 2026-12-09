@@ -1,0 +1,104 @@
+# ---------------------------------------------------------------------------
+# Secrets and local configuration  (never commit a real value)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+credentials
+aws_credentials
+.aws/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Jupyter
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.virtual_documents/
+profile_default/
+ipython_config.py
+
+# ---------------------------------------------------------------------------
+# Bedrock AgentCore: files `agentcore configure` / `agentcore launch` generate
+# (agentcore/lab_helpers/utils.py::local_file_cleanup deletes exactly these)
+# ---------------------------------------------------------------------------
+.bedrock_agentcore.yaml
+.agentcore.yaml
+/agentcore/Dockerfile
+/agentcore/.dockerignore
+/agentcore/customer_support_agent.py
+/agentcore/agent_runtime.py
+
+# ---------------------------------------------------------------------------
+# Lambda / CloudFormation packaging artifacts
+# ---------------------------------------------------------------------------
+*.packaged
+packages/
+*.zip
+packaged-template.yaml
+.aws-sam/
+
+# ---------------------------------------------------------------------------
+# Node / React client (speech_to_speech/react-client)
+# ---------------------------------------------------------------------------
+node_modules/
+/speech_to_speech/react-client/build/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ---------------------------------------------------------------------------
+# Streamlit frontend (agentcore lab 5/6)
+# ---------------------------------------------------------------------------
+.streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Notebook / lab output that lands next to the code
+# - In my public repo, I push the output files as reference.
+# ---------------------------------------------------------------------------
+# output/
+# outputs/
+# sales.csv
+# *.log
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
