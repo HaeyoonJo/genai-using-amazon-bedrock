@@ -50,19 +50,19 @@ ipython_config.py
 # ---------------------------------------------------------------------------
 .bedrock_agentcore.yaml
 .agentcore.yaml
-/agentcore/Dockerfile
-/agentcore/.dockerignore
-/agentcore/customer_support_agent.py
-/agentcore/agent_runtime.py
+# /agentcore/Dockerfile
+# /agentcore/.dockerignore
+# /agentcore/customer_support_agent.py
+# /agentcore/agent_runtime.py
 
 # ---------------------------------------------------------------------------
 # Lambda / CloudFormation packaging artifacts
 # ---------------------------------------------------------------------------
-*.packaged
-packages/
-*.zip
-packaged-template.yaml
-.aws-sam/
+# *.packaged
+# packages/
+# *.zip
+# packaged-template.yaml
+# .aws-sam/
 
 # ---------------------------------------------------------------------------
 # Node / React client (speech_to_speech/react-client)
