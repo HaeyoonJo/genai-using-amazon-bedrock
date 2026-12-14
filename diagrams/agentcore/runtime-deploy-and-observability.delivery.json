@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cfb2411c-2755-42ab-b041-f466455dac1a",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/runtime-deploy-and-observability.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/runtime-deploy-and-observability.html",
+  "specification": {
+    "sha256": "ae4320250845cd0ea54d050abd0547ac172446745880d98f5c225c3e0d04859f",
+    "bytes": 15709
+  },
+  "artifact": {
+    "sha256": "e0bbd34a5edc1b5e4129412d076fc9e9621753b72425c20880479490d8bf4fef",
+    "bytes": 961925
+  }
+}

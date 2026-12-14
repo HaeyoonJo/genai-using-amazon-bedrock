@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Converse API: one call path, three use cases",
+    "output": "diagrams/architecture_patterns/converse-three-use-cases.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "stages": [
+    { "label": "Inputs / 입력" },
+    { "label": "Prompt / 프롬프트" },
+    { "label": "Model / 모델" },
+    { "label": "Result / 결과" },
+    { "label": "Post-process / 후처리" }
+  ],
+  "nodes": [
+    { "id": "passage", "type": "backend", "label": "Text passage", "sublabel": "inline in a cell", "stage": 0, "row": 0, "tag": "summarize",
+      "explanation": "EN: The text to summarize is a string literal inside the notebook cell. KO: 요약할 텍스트는 노트북 셀 안의 문자열 리터럴입니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 100, "end_line": 110 }] },
+    { "id": "sales", "type": "database", "label": "sales.csv", "sublabel": "written by the lab", "stage": 0, "row": 1, "tag": "codegen",
+      "explanation": "EN: Lab setup writes sales.csv. The prompt only describes its columns; the file is read later by the pasted, generated program. KO: 랩 설정 셀이 sales.csv를 만듭니다. 프롬프트는 컬럼만 설명하고, 파일은 나중에 붙여 넣은 생성 코드가 읽습니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 287, "end_line": 324 }] },
+    { "id": "emails", "type": "database", "label": "emails/*.txt", "sublabel": "2 sample emails", "stage": 0, "row": 2, "tag": "extract",
+      "explanation": "EN: 00_treasure_island.txt and 01_return.txt are read from disk and inserted into the extraction prompts. KO: 00_treasure_island.txt와 01_return.txt를 읽어 추출 프롬프트에 넣습니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 818, "end_line": 819 }, { "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 1038 }] },
+
+    { "id": "selector", "type": "backend", "label": "Model selector", "sublabel": "util widget", "stage": 1, "row": 0, "tag": "model id",
+      "explanation": "EN: create_text_model_selector() shows a picker; each call asks it for get_model_id(), so switching the widget re-runs the same prompt on another Nova model. KO: create_text_model_selector()가 선택 위젯을 보여 주고, 호출할 때마다 get_model_id()로 모델을 읽습니다. 위젯만 바꾸면 같은 프롬프트를 다른 Nova 모델로 다시 실행할 수 있습니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 61, "end_line": 64 }, { "path": "util/model_selector.py", "line": 135, "end_line": 137 }] },
+    { "id": "prompt", "type": "backend", "label": "create_messages", "sublabel": "prompt to Converse format", "stage": 1, "row": 1, "tag": "messages",
+      "explanation": "EN: Each prompt, with the email substituted into the XML-tagged template where used, is wrapped by create_messages into a Converse message list. KO: 각 프롬프트(이메일은 XML 태그 템플릿에 치환)를 create_messages가 Converse 메시지 목록으로 감쌉니다.",
+      "sources": [{ "path": "util/model_selector.py", "line": 147, "end_line": 173 }] },
+
+    { "id": "converse", "type": "cloud", "label": "bedrock.converse", "sublabel": "unified Converse API", "stage": 2, "row": 1, "tag": "Nova / others",
+      "explanation": "EN: Every use case calls the same converse method with model_id and messages. Entity extraction goes through bookstore_assistant, which adds a system prompt. KO: 모든 사용 사례가 같은 converse 메서드(model_id, messages)를 호출합니다. 개체 추출은 시스템 프롬프트를 더하는 bookstore_assistant를 거칩니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 178 }, { "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 843, "end_line": 860 }, { "path": "util/model_selector.py", "line": 95, "end_line": 133 }] },
+
+    { "id": "summary", "type": "backend", "label": "Summary", "sublabel": "plain text", "stage": 3, "row": 0, "tag": "output",
+      "explanation": "EN: The summary is printed and compared across models. KO: 요약문은 출력되고 모델 간에 비교됩니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 178, "end_line": 190 }] },
+    { "id": "code", "type": "backend", "label": "Python / SQL text", "sublabel": "generated code", "stage": 3, "row": 1, "tag": "output",
+      "explanation": "EN: The model returns a Python program for sales.csv and two SQL queries, rendered as Markdown. KO: 모델이 sales.csv용 Python 프로그램과 SQL 쿼리 2개를 돌려주며 Markdown으로 표시됩니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 481 }, { "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 740 }] },
+    { "id": "tagged", "type": "backend", "label": "XML-tagged reply", "sublabel": "<book> <name> <questions>", "stage": 3, "row": 2, "tag": "output",
+      "explanation": "EN: The extraction prompts ask for answers inside XML tags so they can be parsed. KO: 추출 프롬프트는 파싱할 수 있도록 XML 태그 안에 답하게 요청합니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 843, "end_line": 860 }] },
+
+    { "id": "run", "type": "backend", "label": "Run sales analysis", "sublabel": "pasted by hand", "stage": 4, "row": 1, "tag": "manual",
+      "explanation": "EN: The notebook asks the learner to paste the generated code into a cell; the sample program there reads sales.csv. KO: 노트북은 생성된 코드를 셀에 직접 붙여 넣게 하며, 예시 프로그램이 sales.csv를 읽습니다.",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 540, "end_line": 548 }] },
+    { "id": "parse", "type": "backend", "label": "extract_by_tag", "sublabel": "BeautifulSoup", "stage": 4, "row": 2, "tag": "parse",
+      "explanation": "EN: Returns the last matching tag, or all matches with extract_all=True: book names, the customer name, questions. KO: 마지막으로 일치한 태그를, extract_all=True면 전부 반환합니다(책 이름, 고객 이름, 질문).",
+      "sources": [{ "path": "architecture_patterns/01_text_and_code_generation_w_bedrock.ipynb", "line": 982, "end_line": 995 }] }
+  ],
+  "flows": [
+    { "id": "f-passage", "from": "passage", "to": "prompt", "label": "text to summarize", "variant": "default" },
+    { "id": "f-emails", "from": "emails", "to": "prompt", "label": "email body", "variant": "default" },
+    { "id": "f-selector", "from": "selector", "to": "converse", "label": "model id", "variant": "default" },
+    { "id": "f-prompt", "from": "prompt", "to": "converse", "label": "messages", "variant": "emphasis" },
+    { "id": "f-summary", "from": "converse", "to": "summary", "label": "summary", "variant": "emphasis" },
+    { "id": "f-code", "from": "converse", "to": "code", "label": "Python, SQL", "variant": "emphasis" },
+    { "id": "f-tagged", "from": "converse", "to": "tagged", "label": "tagged text", "variant": "emphasis" },
+    { "id": "f-paste", "from": "code", "to": "run", "label": "paste by hand", "variant": "dashed" },
+    { "id": "f-sales", "from": "sales", "to": "run", "label": "CSV rows", "variant": "default" },
+    { "id": "f-parse", "from": "tagged", "to": "parse", "label": "XML tags", "variant": "default" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Why one path / 하나의 경로", "items": ["EN: Summary, code generation and extraction differ only in the prompt. KO: 요약, 코드 생성, 추출은 프롬프트만 다릅니다.", "EN: Change the selector to compare Nova models. KO: 선택 위젯을 바꾸면 Nova 모델을 비교할 수 있습니다."] },
+    { "dot": "amber", "title": "Manual step / 수동 단계", "items": ["EN: Generated code is never executed automatically. KO: 생성된 코드는 자동 실행되지 않습니다."] }
+  ]
+}

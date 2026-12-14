@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c13c2efd-6b87-449e-b4d0-627c88602c4e",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/bedrock_data_automation/src/bda-document-processing-dataflow.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/bedrock_data_automation/bda-document-processing-dataflow.html",
+  "specification": {
+    "sha256": "74ee0abec3fe5298c6231bdbbc6b331087fb8033cd508a734c4650ad117bee09",
+    "bytes": 14960
+  },
+  "artifact": {
+    "sha256": "c0465bc4049030bff4a31e73d89d70fa58cd2fe89f5174b3ca1c9c50ca1bde88",
+    "bytes": 958565
+  }
+}

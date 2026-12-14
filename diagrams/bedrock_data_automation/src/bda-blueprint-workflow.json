@@ -1,0 +1,332 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "BDA Lab 2 workflow: blueprints to validated extraction",
+  "subtitle": "BDA Lab 2 워크플로우: blueprint에서 검증된 추출까지",
+  "output": "diagrams/bedrock_data_automation/bda-blueprint-workflow.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "repository": {
+   "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+   "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+   "provider": "github"
+  }
+ },
+ "lanes": [
+  {
+   "id": "ctl",
+   "label": "BDA control plane"
+  },
+  {
+   "id": "rt",
+   "label": "BDA runtime"
+  },
+  {
+   "id": "nb",
+   "label": "Notebook + S3"
+  }
+ ],
+ "mainPath": [
+  "blueprints",
+  "project",
+  "invoke",
+  "poll",
+  "load",
+  "validate",
+  "cleanup"
+ ],
+ "semanticChecks": {
+  "allowedRoots": [
+   "blueprints",
+   "upload"
+  ],
+  "allowedTerminals": [
+   "cleanup",
+   "projfail",
+   "jobfail"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "blueprints",
+   "lane": "ctl",
+   "col": 0,
+   "type": "cloud",
+   "label": "Create blueprints",
+   "sublabel": "create or update x2",
+   "explanation": "EN: Reads claims_form.json and discharge_summary.json, then helper create_or_update_blueprint lists blueprints (stage ALL) and calls update_blueprint when the name exists, otherwise create_blueprint. It returns each blueprint ARN. KO: claims_form.json과 discharge_summary.json을 읽어 create_or_update_blueprint가 blueprint 목록을 조회하고, 이름이 있으면 update_blueprint, 없으면 create_blueprint를 호출해 ARN을 반환합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 403,
+     "label": "create_or_update_blueprint calls"
+    },
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 103,
+     "end_line": 136,
+     "label": "helper"
+    }
+   ],
+   "tag": "stage LIVE"
+  },
+  {
+   "id": "upload",
+   "lane": "nb",
+   "col": 0,
+   "type": "database",
+   "label": "Upload claims-pack.pdf",
+   "sublabel": "bda/input",
+   "explanation": "EN: upload_file puts data/documents/claims-pack.pdf under the bda/input prefix; the bucket exists from Lab 1. KO: upload_file이 data/documents/claims-pack.pdf를 bda/input prefix에 올립니다. 버킷은 Lab 1에서 만든 것을 씁니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 157,
+     "label": "upload_file"
+    }
+   ]
+  },
+  {
+   "id": "project",
+   "lane": "ctl",
+   "col": 1,
+   "type": "cloud",
+   "label": "Create or update project",
+   "sublabel": "4 bp + splitter",
+   "explanation": "EN: Standard output config (DOCUMENT + PAGE, bounding boxes, generative fields, MARKDOWN), custom output config (2 catalog + 2 custom blueprints) and override splitter ENABLED. The project is created, or updated when list_data_automation_projects already shows its name; wait_for_project_completion then polls get_data_automation_project every 30 s, up to 15 times. KO: 표준 출력 설정(DOCUMENT+PAGE, bounding box, generative field, MARKDOWN), 커스텀 출력 설정(카탈로그 2 + 커스텀 2 blueprint), splitter ENABLED override로 프로젝트를 만듭니다(이미 있으면 update). 이후 wait_for_project_completion이 30초 간격, 최대 15회 폴링합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 453,
+     "end_line": 495,
+     "label": "project configuration"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 514,
+     "end_line": 536,
+     "label": "create or update"
+    },
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 60,
+     "end_line": 81,
+     "label": "wait_for_project_completion"
+    }
+   ],
+   "tag": "waits for COMPLETED"
+  },
+  {
+   "id": "projfail",
+   "lane": "ctl",
+   "col": 2,
+   "type": "security",
+   "label": "Project failed",
+   "sublabel": "raises",
+   "explanation": "EN: wait_for_project_completion raises when the project status is FAILED or when 15 polls pass without COMPLETED. KO: 프로젝트 상태가 FAILED이거나 15회 폴링 후에도 COMPLETED가 아니면 wait_for_project_completion이 예외를 발생시킵니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 72,
+     "end_line": 81,
+     "label": "FAILED / timeout"
+    }
+   ]
+  },
+  {
+   "id": "invoke",
+   "lane": "rt",
+   "col": 2,
+   "type": "backend",
+   "label": "Invoke async job",
+   "sublabel": "project ARN, LIVE",
+   "explanation": "EN: Submits the S3 input URI, the S3 output location, the data-automation-profile ARN and the project ARN; returns invocationArn. KO: S3 입력 URI, 출력 위치, data-automation-profile ARN, 프로젝트 ARN을 제출하고 invocationArn을 받습니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 652,
+     "label": "invoke_data_automation_async"
+    }
+   ]
+  },
+  {
+   "id": "poll",
+   "lane": "rt",
+   "col": 3,
+   "type": "backend",
+   "label": "Poll job status",
+   "sublabel": "status, 30 s x 15",
+   "explanation": "EN: wait_for_job_to_complete checks status every 30 s, up to 15 times; the notebook accepts Success and reads outputConfiguration.s3Uri as the job metadata location. KO: wait_for_job_to_complete가 30초마다 최대 15회 상태를 확인하고, Success이면 outputConfiguration.s3Uri를 job metadata 위치로 사용합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 34,
+     "end_line": 57,
+     "label": "wait_for_job_to_complete"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 700,
+     "label": "Success check"
+    }
+   ]
+  },
+  {
+   "id": "jobfail",
+   "lane": "rt",
+   "col": 4,
+   "type": "security",
+   "label": "Job failed",
+   "sublabel": "error or timeout",
+   "explanation": "EN: The helper raises on ClientError, ServiceError or after 15 iterations; the notebook also raises if the final status is not Success. KO: helper는 ClientError, ServiceError 또는 15회 초과 시 예외를 내고, 노트북도 최종 상태가 Success가 아니면 예외를 냅니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 48,
+     "end_line": 57,
+     "label": "error / timeout"
+    }
+   ]
+  },
+  {
+   "id": "load",
+   "lane": "nb",
+   "col": 4,
+   "type": "backend",
+   "label": "Load segment outputs",
+   "sublabel": "MATCH only",
+   "explanation": "EN: Reads job metadata from S3, then each segment's standard_output_path; custom_output_path is read only when custom_output_status is MATCH, otherwise the segment is 'No Match'. A table lists matched blueprint, confidence and document type. KO: S3에서 job metadata를 읽고 세그먼트별 standard_output_path를 읽습니다. custom_output_path는 custom_output_status가 MATCH일 때만 읽고, 아니면 'No Match'입니다. 표에 일치한 blueprint, 신뢰도, 문서 유형이 정리됩니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 795,
+     "label": "read custom output on MATCH"
+    }
+   ]
+  },
+  {
+   "id": "validate",
+   "lane": "nb",
+   "col": 5,
+   "type": "backend",
+   "label": "Confidence + validation",
+   "sublabel": "PASS / REVIEW",
+   "explanation": "EN: transform_custom_output adds field confidence to forms and tables. validate_extraction_quality flags a segment REVIEW_NEEDED when blueprint confidence is below 0.8 or a field is below 0.7, NO_MATCH when nothing matched, otherwise PASS. KO: transform_custom_output이 폼과 표 필드에 신뢰도를 붙입니다. validate_extraction_quality는 blueprint 신뢰도 0.8 미만 또는 필드 0.7 미만이면 REVIEW_NEEDED, 일치가 없으면 NO_MATCH, 그 외 PASS로 판정합니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/utils/helper_functions.py",
+     "line": 139,
+     "end_line": 169,
+     "label": "transform_custom_output"
+    },
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 1137,
+     "label": "validate_extraction_quality"
+    }
+   ]
+  },
+  {
+   "id": "cleanup",
+   "lane": "ctl",
+   "col": 5,
+   "type": "external",
+   "label": "Cleanup",
+   "sublabel": "bps + project",
+   "explanation": "EN: Deletes the uploaded S3 object, each custom blueprint (delete_blueprint) and the project. Deleting the job output prefix is commented out. KO: 업로드한 S3 객체, 각 커스텀 blueprint(delete_blueprint), 프로젝트를 삭제합니다. job 출력 prefix 삭제는 주석 처리돼 있습니다.",
+   "sources": [
+    {
+     "path": "bedrock_data_automation/02_custom_outputs_and_blueprints.ipynb",
+     "line": 1255,
+     "end_line": 1261,
+     "label": "bps + project"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-bp-project",
+   "from": "blueprints",
+   "to": "project",
+   "label": "blueprint ARNs",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-project-fail",
+   "from": "project",
+   "to": "projfail",
+   "label": "FAILED",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "e-project-invoke",
+   "from": "project",
+   "to": "invoke",
+   "label": "COMPLETED",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-upload-invoke",
+   "from": "upload",
+   "to": "invoke",
+   "label": "s3Uri",
+   "variant": "default"
+  },
+  {
+   "id": "e-invoke-poll",
+   "from": "invoke",
+   "to": "poll",
+   "label": "invocationArn",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-poll-fail",
+   "from": "poll",
+   "to": "jobfail",
+   "label": "error",
+   "variant": "security",
+   "role": "error"
+  },
+  {
+   "id": "e-poll-load",
+   "from": "poll",
+   "to": "load",
+   "label": "Success",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-load-validate",
+   "from": "load",
+   "to": "validate",
+   "label": "segments",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-validate-cleanup",
+   "from": "validate",
+   "to": "cleanup",
+   "variant": "default"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Why blueprints matter / blueprint의 역할",
+   "items": [
+    "EN: Each matched segment is extracted against its blueprint schema; unmatched segments keep only standard output.",
+    "KO: 일치한 세그먼트는 해당 blueprint 스키마로 추출하고, 일치하지 않으면 표준 출력만 남습니다."
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Quality gate / 품질 게이트",
+   "items": [
+    "EN: Thresholds are 0.8 for the blueprint match and 0.7 per field (defaults of validate_extraction_quality).",
+    "KO: 임계값은 blueprint 일치 0.8, 필드별 0.7입니다(validate_extraction_quality 기본값)."
+   ]
+  }
+ ]
+}

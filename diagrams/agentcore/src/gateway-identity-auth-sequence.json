@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Lab 3: Token to Tool Call Through AgentCore Gateway",
+    "subtitle": "Lab 3: AgentCore Gateway를 통한 토큰 발급과 도구 호출",
+    "locale": "en",
+    "output": "diagrams/agentcore/gateway-identity-auth-sequence.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "participants": [
+    {
+      "id": "agent", "type": "backend", "label": "Notebook agent", "sublabel": "Strands + MCPClient",
+      "explanation": "EN: The lab 3 notebook process. It fetches a token with requests.post, builds an MCPClient over streamablehttp_client with an Authorization: Bearer header, lists the gateway tools and hands them to the Strands Agent. KO: 랩 3 노트북 프로세스입니다. requests.post로 토큰을 받고, Authorization: Bearer 헤더를 붙인 streamablehttp_client 기반 MCPClient를 만들어 게이트웨이 도구를 나열한 뒤 Strands Agent에 전달합니다.",
+      "sources": [
+        { "path": "agentcore/lab-03-agentcore-gateway.ipynb", "line": 471, "end_line": 482, "label": "get_token" },
+        { "path": "agentcore/lab-03-agentcore-gateway.ipynb", "line": 512, "end_line": 526, "label": "MCPClient + Bearer" }
+      ]
+    },
+    {
+      "id": "ssm", "type": "database", "label": "SSM + Cognito config", "sublabel": "client id, scope, token URL",
+      "explanation": "EN: Parameter Store holds the machine client id, the OAuth scope and the Cognito token URL under /app/customersupport/agentcore/. The client secret is not in SSM: get_cognito_client_secret reads it with cognito-idp describe_user_pool_client. KO: Parameter Store의 /app/customersupport/agentcore/ 아래에 머신 클라이언트 ID, OAuth 스코프, Cognito 토큰 URL이 있습니다. 클라이언트 시크릿은 SSM이 아니라 cognito-idp describe_user_pool_client로 읽습니다.",
+      "sources": [
+        { "path": "agentcore/scripts/utils.py", "line": 20, "end_line": 26, "label": "get_ssm_parameter" },
+        { "path": "agentcore/scripts/utils.py", "line": 73, "end_line": 80, "label": "client secret" }
+      ]
+    },
+    {
+      "id": "cognito", "type": "security", "label": "Cognito token endpoint", "sublabel": "machine app client",
+      "explanation": "EN: The URL stored as cognito_token_url. It receives a client_credentials grant and returns a JSON body whose access_token the notebook uses. KO: cognito_token_url로 저장된 URL입니다. client_credentials 그랜트를 받아 access_token이 담긴 JSON을 반환하며, 노트북이 이 토큰을 사용합니다.",
+      "sources": [
+        { "path": "agentcore/lab-03-agentcore-gateway.ipynb", "line": 471, "end_line": 482, "label": "client_credentials" }
+      ]
+    },
+    {
+      "id": "gateway", "type": "cloud", "label": "AgentCore Gateway", "sublabel": "MCP, CUSTOM_JWT",
+      "explanation": "EN: Created with protocolType MCP and authorizerType CUSTOM_JWT. The authorizer is configured with the Cognito discovery URL and allowedClients = the machine client id. One target, LambdaUsingSDK, points to the Lambda with an inline tool schema and GATEWAY_IAM_ROLE credentials. KO: protocolType MCP, authorizerType CUSTOM_JWT로 생성됩니다. 인가자는 Cognito discovery URL과 allowedClients(머신 클라이언트 ID)로 설정됩니다. LambdaUsingSDK 타깃은 인라인 도구 스키마와 GATEWAY_IAM_ROLE 자격으로 Lambda를 가리킵니다.",
+      "sources": [
+        { "path": "agentcore/lab-03-agentcore-gateway.ipynb", "line": 321, "end_line": 340, "label": "create_gateway" },
+        { "path": "agentcore/lab-03-agentcore-gateway.ipynb", "line": 438, "end_line": 446, "label": "create_gateway_target" }
+      ]
+    },
+    {
+      "id": "lambda", "type": "backend", "label": "Lambda target", "sublabel": "customersupport",
+      "explanation": "EN: The handler reads context.client_context.custom['bedrockAgentCoreToolName'], splits it on '___' and dispatches to check_warranty_status or web_search. It returns {statusCode, body}. KO: 핸들러는 context.client_context.custom['bedrockAgentCoreToolName']을 '___'로 나눠 check_warranty_status 또는 web_search로 분기하고 {statusCode, body}를 반환합니다.",
+      "sources": [
+        { "path": "agentcore/prerequisite/lambda/customersupport/lambda_function.py", "line": 12, "end_line": 21, "label": "tool name dispatch" },
+        { "path": "agentcore/prerequisite/lambda/api_spec.json", "line": 1, "end_line": 25, "label": "tool schema" }
+      ]
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 245, "label": "Config" },
+    { "from": 250, "to": 345, "label": "Token" },
+    { "from": 350, "to": 525, "label": "Connect + list tools" },
+    { "from": 535, "to": 705, "label": "Tool call" }
+  ],
+  "messages": [
+    { "id": "read-config", "from": "agent", "to": "ssm", "y": 175, "label": "get client id, scope, token URL", "variant": "default" },
+    { "id": "config-values", "from": "ssm", "to": "agent", "y": 215, "label": "values + client secret", "variant": "return", "note": "Secret comes from cognito-idp, not SSM" },
+    { "id": "token-request", "from": "agent", "to": "cognito", "y": 280, "label": "POST client_credentials", "variant": "security", "note": "client_id, client_secret, scope" },
+    { "id": "token-response", "from": "cognito", "to": "agent", "y": 335, "label": "access_token", "variant": "return" },
+    { "id": "connect", "from": "agent", "to": "gateway", "y": 380, "label": "MCP URL + Bearer access_token", "variant": "security", "note": "CUSTOM_JWT check against the Cognito discovery URL; client must be in allowedClients" },
+    { "id": "list-tools", "from": "agent", "to": "gateway", "y": 470, "label": "list tools", "variant": "default" },
+    { "id": "tool-list", "from": "gateway", "to": "agent", "y": 505, "label": "LambdaUsingSDK___ tools", "variant": "return", "note": "check_warranty_status, web_search" },
+    { "id": "call-tool", "from": "agent", "to": "gateway", "y": 575, "label": "call tool (model's choice)", "variant": "emphasis" },
+    { "id": "invoke-lambda", "from": "gateway", "to": "lambda", "y": 625, "label": "invoke with tool name", "variant": "emphasis", "note": "GATEWAY_IAM_ROLE; name in client context" },
+    { "id": "lambda-result", "from": "lambda", "to": "gateway", "y": 690, "label": "{statusCode, body}", "variant": "return" },
+    { "id": "tool-result", "from": "gateway", "to": "agent", "y": 725, "label": "MCP tool result", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "agent", "from": 170, "to": 735, "type": "backend" },
+    { "participant": "ssm", "from": 170, "to": 222, "type": "database" },
+    { "participant": "cognito", "from": 275, "to": 342, "type": "security" },
+    { "participant": "gateway", "from": 375, "to": 732, "type": "cloud" },
+    { "participant": "lambda", "from": 620, "to": 698, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Where access is decided",
+      "items": [
+        "The notebook gets its token straight from the Cognito token URL with requests.post (get_token).",
+        "The Gateway's CUSTOM_JWT authorizer is configured with the discovery URL and the one allowed client.",
+        "scripts/cognito_credentials_provider.py can register an AgentCore Identity OAuth2 credential provider, but no lab 3 notebook cell calls it."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "How a tool name travels",
+      "items": [
+        "The agent sees names like LambdaUsingSDK___check_warranty_status (target name + ___ + tool).",
+        "The Lambda receives the full name in client context and uses the part after ___.",
+        "Rejection of a missing or invalid token is not exercised in the lab, so it is not drawn."
+      ]
+    }
+  ]
+}

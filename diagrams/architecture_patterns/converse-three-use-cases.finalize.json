@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "dataflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-09T17:15:29.960Z",
+  "specification": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/src/converse-three-use-cases.json",
+    "sha256": "7fd652b49b7bf662c5036dad9b65291ae86961a9fba3f07d58bf6a8e2c8dee1b",
+    "bytes": 8544
+  },
+  "artifact": {
+    "path": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+    "sha256": "963530c6206360c212f52b578cb8575186e2389de768c6234dc8c6200d957f62",
+    "bytes": 951577
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/src/converse-three-use-cases.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "7fd652b49b7bf662c5036dad9b65291ae86961a9fba3f07d58bf6a8e2c8dee1b",
+          "bytes": 8544
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 650,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "dataflow",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/src/converse-three-use-cases.json",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/participant/genai-using-amazon-bedrock",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "0537c2f9-e410-4719-b6ab-e20fc1c461e5",
+        "ok": true,
+        "command": "deliver",
+        "type": "dataflow",
+        "input": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/src/converse-three-use-cases.json",
+        "output": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "specification": {
+          "sha256": "7fd652b49b7bf662c5036dad9b65291ae86961a9fba3f07d58bf6a8e2c8dee1b",
+          "bytes": 8544
+        },
+        "artifact": {
+          "sha256": "963530c6206360c212f52b578cb8575186e2389de768c6234dc8c6200d957f62",
+          "bytes": 951577
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+          "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+          "references": 16
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 328,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "artifact": {
+          "sha256": "963530c6206360c212f52b578cb8575186e2389de768c6234dc8c6200d957f62",
+          "bytes": 951577
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 3,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 4,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.095505617977528,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1.116,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 14.5,
+            "minInteriorSegmentPx": 44,
+            "shortSegmentCount": 1,
+            "shortEndpointSegmentCount": 1,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "f-passage",
+                  "from": "passage",
+                  "to": "prompt",
+                  "label": "text to summarize",
+                  "collectionIndex": 0,
+                  "artifactIndex": 1
+                },
+                "right": {
+                  "id": "f-sales",
+                  "from": "sales",
+                  "to": "run",
+                  "label": "CSV rows",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  243.5,
+                  262
+                ]
+              },
+              {
+                "left": {
+                  "id": "f-selector",
+                  "from": "selector",
+                  "to": "converse",
+                  "label": "model id",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "f-sales",
+                  "from": "sales",
+                  "to": "run",
+                  "label": "CSV rows",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  422.5,
+                  227
+                ]
+              },
+              {
+                "left": {
+                  "id": "f-summary",
+                  "from": "converse",
+                  "to": "summary",
+                  "label": "summary",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "id": "f-sales",
+                  "from": "sales",
+                  "to": "run",
+                  "label": "CSV rows",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  600.5500000000001,
+                  227
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "f-sales",
+                  "from": "sales",
+                  "to": "run",
+                  "label": "CSV rows",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "bends": 4,
+                "stretch": 1.116,
+                "directCorridorBlockers": [
+                  {
+                    "id": "prompt",
+                    "label": "create_messages",
+                    "box": [
+                      258.5,
+                      242,
+                      113,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "converse",
+                    "label": "bedrock.converse",
+                    "box": [
+                      474,
+                      242,
+                      112,
+                      58
+                    ]
+                  },
+                  {
+                    "id": "code",
+                    "label": "Python / SQL text",
+                    "box": [
+                      689,
+                      242,
+                      112,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "passage"
+            },
+            "minimumSourceTextPx": 7,
+            "minimumProjectedTextPx": 6.095505617977528,
+            "semanticTextCount": 32
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "0537c2f9-e410-4719-b6ab-e20fc1c461e5"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 27,
+      "command": [
+        "/usr/bin/node-24",
+        "/home/participant/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "0537c2f9-e410-4719-b6ab-e20fc1c461e5",
+        "artifact": {
+          "path": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html",
+          "sha256": "963530c6206360c212f52b578cb8575186e2389de768c6234dc8c6200d957f62",
+          "bytes": 951577
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "converse-three-use-cases.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.finalize.json",
+    "summaryReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.finalize-summary.json",
+    "browserCheckReceipt": "/home/participant/genai-using-amazon-bedrock/diagrams/architecture_patterns/converse-three-use-cases.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-09T17:15:31.050Z",
+  "durationMs": 1090,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-08T18:04:08.911Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

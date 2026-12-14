@@ -21,7 +21,7 @@ an actual run. [`VERSION`](VERSION) records the upstream commit the content was 
 | [`architecture_patterns/`](architecture_patterns/) | 1 | Summarization, code generation and entity extraction through the unified Bedrock **Converse API**, comparing Amazon Nova models |
 | [`knowledgebases_and_rag/`](knowledgebases_and_rag/) | 2 | Build a **managed Bedrock Knowledge Base** over Amazon shareholder letters, then query it three ways: `Retrieve`, `Retrieve` + `Converse` RAG, and `AgenticRetrieveStream` |
 | [`bedrock_data_automation/`](bedrock_data_automation/) | 2 | **Bedrock Data Automation**: standard output (granularity, bounding boxes, generative fields) and custom output driven by blueprints |
-| [`image_and_multimodal/`](image_and_multimodal/) | 1 | Generate a synthetic product catalog, then embed and search it with **Nova 2 Multimodal Embeddings** — text→image, image→image, and multilingual queries |
+| [`image_and_multimodal/`](image_and_multimodal/) | 1 | Generate a synthetic product catalog, then embed and search it with **Nova 2 Multimodal Embeddings** — text→image and multilingual queries (image→image search is left as an end-of-notebook challenge) |
 | [`guardrails/`](guardrails/) | 1 | **Bedrock Guardrails** with the Strands SDK: content filters, PII redaction, guardrail versioning, session management |
 | [`strands_agents/`](strands_agents/) | 7 | **Strands Agents** from a first agent to multi-agent systems: AWS service tools, MCP tools, agents-as-tools, graphs, swarms |
 | [`agentcore/`](agentcore/) | 7 | **Bedrock AgentCore** end to end: prototype → Memory → Gateway + Identity → Runtime with observability → Evaluations → Streamlit frontend, plus an optional Cedar **Policy** lab |
@@ -38,18 +38,20 @@ labs, and Stability AI Stable Image Core for image generation.
 
 ### Diagrams
 
-Three interactive diagrams traced from this repository's source, each one a standalone HTML page
-with light and dark themes, where every component carries an explanation and cites the file and
-lines it comes from.
+Nineteen interactive diagrams traced from this repository's source (architecture, workflow,
+sequence, data flow and lifecycle), one folder per module under [`diagrams/`](diagrams/). Each is a
+standalone HTML page with light and dark themes; every component carries an explanation in English
+and Korean and cites the file and lines it comes from. The full list, with the question each one
+answers, is in [`diagrams/README.md`](diagrams/README.md).
 
-| Diagram | What it answers |
+| Start with | What it answers |
 |---|---|
-| [Architecture — the customer-support agent](amzn-bedrock-archify-file/customer-support-agent.html) | What AgentCore labs 1–7 build, and which tools each version of the agent actually holds |
-| [Data flow — RAG over the shareholder letters](amzn-bedrock-archify-file/rag-knowledge-base.html) | Documents to cited answer, and what "managed" takes over at each step |
-| [Workflow — working through the labs](amzn-bedrock-archify-file/lab-journey.html) | Where a plain clone is enough, where it is not, and what cleanup does and does not sweep |
+| [Repository map](diagrams/overview/repository-map.html) | How the nine independent modules, `util/` and the AWS services relate |
+| [Voice app architecture](diagrams/speech_to_speech/nova-sonic-voice-app.html) | Client, WebSocket server, Nova 2 Sonic and the tool integrations |
+| [Multi-agent patterns](diagrams/strands_agents/strands-multi-agent-patterns.html) | Agents-as-tools vs graph vs swarm |
+| [Gateway auth sequence](diagrams/agentcore/gateway-identity-auth-sequence.html) | From a Cognito token to a Lambda tool call |
 
-They live in `amzn-bedrock-archify-file/` next to this README. GitHub does not render HTML in its
-web view, so open them from a local clone.
+GitHub does not render HTML in its web view, so open them from a local clone.
 
 ---
 

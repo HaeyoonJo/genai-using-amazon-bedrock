@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": { "mode": "auto" },
+  "meta": {
+    "title": "Strands Agent with MCP tools: stdio and Streamable HTTP (MCP 도구 연동)",
+    "output": "diagrams/strands_agents/mcp-tools-agent.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "components": [
+    {
+      "id": "agent", "type": "backend", "label": "Strands Agent", "sublabel": "rebuilt per scenario",
+      "explanation": "EN: The notebook builds Agent(model=MODEL_ID, tools=tools) three times: with the docs server tools, with the calculator tools, and with docs + serverless tools together. Tools always come from list_tools_sync() inside a 'with client:' block. KO: 노트북은 Agent(model=MODEL_ID, tools=tools)를 세 번 만듭니다: 문서 서버 도구, 계산기 도구, 문서+서버리스 도구. 도구는 항상 'with client:' 블록 안에서 list_tools_sync()로 가져옵니다.",
+      "sources": [
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 226, "end_line": 236, "label": "docs agent" },
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 432, "end_line": 441, "label": "calculator agent" },
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 914, "end_line": 930, "label": "two-server agent" }
+      ]
+    },
+    {
+      "id": "model", "type": "cloud", "label": "Bedrock model", "sublabel": "us.anthropic.claude-sonnet-4-6",
+      "explanation": "EN: MODEL_ID is passed to every Agent. KO: MODEL_ID가 모든 Agent에 전달됩니다.",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 106, "end_line": 106, "label": "MODEL_ID" }]
+    },
+    {
+      "id": "docsclient", "type": "backend", "label": "MCPClient (stdio) docs", "sublabel": "stdio_client + uvx",
+      "explanation": "EN: MCPClient wrapping stdio_client(StdioServerParameters(command='uvx', args=['awslabs.aws-documentation-mcp-server@latest'])). The second version adds startup_timeout=120 for the first uvx download. KO: stdio_client(StdioServerParameters(command='uvx', args=['awslabs.aws-documentation-mcp-server@latest']))를 감싼 MCPClient입니다. 두 번째 버전은 첫 uvx 다운로드를 위해 startup_timeout=120을 추가합니다.",
+      "sources": [
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 148, "end_line": 157, "label": "stdio client" },
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 707, "end_line": 716, "label": "with timeout" }
+      ]
+    },
+    {
+      "id": "slclient", "type": "backend", "label": "MCPClient (stdio) serverless", "sublabel": "stdio_client + uvx",
+      "explanation": "EN: Second stdio client, used only in the two-server agent. Command uvx with awslabs.aws-serverless-mcp-server@latest, startup_timeout=120. KO: 서버리스 서버용 두 번째 stdio 클라이언트로, 두 서버를 함께 쓰는 에이전트에서만 사용합니다. uvx awslabs.aws-serverless-mcp-server@latest, startup_timeout=120.",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 718, "end_line": 728, "label": "serverless client" }]
+    },
+    {
+      "id": "httpclient", "type": "backend", "label": "MCPClient (Streamable HTTP)", "sublabel": "streamable_http_client",
+      "explanation": "EN: MCPClient built from a transport factory that returns streamable_http_client('http://localhost:8000/mcp'). KO: streamable_http_client('http://localhost:8000/mcp')를 반환하는 transport 팩토리로 만든 MCPClient입니다.",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 347, "end_line": 351, "label": "http client" }]
+    },
+    {
+      "id": "docsserver", "type": "external", "label": "AWS Documentation MCP server", "sublabel": "subprocess via uvx",
+      "explanation": "EN: Third-party server awslabs.aws-documentation-mcp-server, fetched and launched by uvx as a child process. The first run can take up to two minutes. KO: awslabs.aws-documentation-mcp-server는 uvx가 내려받아 자식 프로세스로 실행하는 서드파티 서버입니다. 첫 실행은 최대 2분이 걸릴 수 있습니다.",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 148, "end_line": 157, "label": "uvx command" }]
+    },
+    {
+      "id": "slserver", "type": "external", "label": "AWS Serverless MCP server", "sublabel": "subprocess via uvx",
+      "explanation": "EN: Third-party server awslabs.aws-serverless-mcp-server, launched the same way; it helps build and deploy SAM, Lambda and API Gateway applications. KO: awslabs.aws-serverless-mcp-server를 같은 방식으로 실행합니다. SAM, Lambda, API Gateway 애플리케이션 구축과 배포를 돕습니다.",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 718, "end_line": 728, "label": "uvx command" }]
+    },
+    {
+      "id": "calc", "type": "backend", "label": "calculator.py (FastMCP)", "sublabel": "localhost:8000/mcp",
+      "explanation": "EN: A FastMCP server written by %%writefile with two tools, calculator(x, y) and long_running_tool(name) which sleeps 15 s. It runs with transport streamable-http. calculator.py is not committed (see .gitignore in that folder). KO: %%writefile로 만든 FastMCP 서버이며 calculator(x, y)와 15초 대기하는 long_running_tool(name) 두 도구를 제공합니다. streamable-http transport로 실행되고, calculator.py는 커밋되지 않습니다(해당 폴더의 .gitignore 참고).",
+      "sources": [{ "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 271, "end_line": 297, "label": "calculator.py cell" }]
+    },
+    {
+      "id": "cells", "type": "external", "label": "Notebook cells", "sublabel": "launch and direct calls",
+      "explanation": "EN: One cell starts calculator.py with subprocess.Popen and sleeps 5 s. Another calls call_tool_sync directly (name='calculator', x=10, y=20) without the agent, and a third repeats it with read_timeout_seconds=10 against long_running_tool. KO: 한 셀은 subprocess.Popen으로 calculator.py를 시작하고 5초 대기합니다. 다른 셀은 에이전트 없이 call_tool_sync를 직접 호출하고(name='calculator', x=10, y=20), 또 다른 셀은 read_timeout_seconds=10으로 long_running_tool을 호출합니다.",
+      "sources": [
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 324, "end_line": 332, "label": "Popen" },
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 500, "end_line": 512, "label": "direct call" },
+        { "path": "strands_agents/03-using-mcp-tools/mcp-agent.ipynb", "line": 660, "end_line": 670, "label": "with timeout" }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "agent-to-model", "from": "agent", "to": "model", "label": "inference" },
+    { "id": "agent-to-docsclient", "from": "agent", "to": "docsclient", "label": "docs tools" },
+    { "id": "agent-to-slclient", "from": "agent", "to": "slclient", "label": "serverless tools" },
+    { "id": "agent-to-httpclient", "from": "agent", "to": "httpclient", "label": "calculator tools" },
+    { "id": "docs-stdio", "from": "docsclient", "to": "docsserver", "label": "stdio (spawn via uvx)" },
+    { "id": "sl-stdio", "from": "slclient", "to": "slserver", "label": "stdio (spawn via uvx)" },
+    { "id": "http-to-calc", "from": "httpclient", "to": "calc", "label": "Streamable HTTP", "variant": "emphasis" },
+    { "id": "cells-to-calc", "from": "cells", "to": "calc", "label": "Popen starts it", "variant": "dashed" },
+    { "id": "cells-to-http", "from": "cells", "to": "httpclient", "label": "call_tool_sync", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Transports", "items": ["stdio: client spawns the server as a child process", "Streamable HTTP: client connects to a server already listening on :8000"] },
+    { "dot": "amber", "title": "Which agent uses what", "items": ["Docs agent: docs client only", "Calculator agent: HTTP client only", "Two-server agent: docs + serverless clients"] },
+    { "dot": "slate", "title": "Not drawn", "items": ["s3_mcp.py on :8001 is a TODO stub for the challenge and no agent is connected to it"] }
+  ]
+}

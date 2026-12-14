@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a3531249-3cb4-49f5-83c3-0b67a58cc0f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/guardrails/src/guardrail-request-sequence.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/guardrails/guardrail-request-sequence.html",
+  "specification": {
+    "sha256": "425e2e02756bb3f629c639e948fe06fd87793a547005c5b76c8f4355f32ef86f",
+    "bytes": 9867
+  },
+  "artifact": {
+    "sha256": "16e9059a14289242d6976c24a7fdc92fe3386b35989a608db096227ed8ea6dbb",
+    "bytes": 946077
+  }
+}

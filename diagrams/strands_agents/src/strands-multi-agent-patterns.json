@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Strands multi-agent patterns: agents-as-tools, graph, swarm (멀티 에이전트 패턴 비교)",
+    "output": "diagrams/strands_agents/strands-multi-agent-patterns.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    },
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "external": { "label": "Input / result" },
+        "backend": { "label": "Agent" },
+        "security": { "label": "Routing condition" },
+        "messagebus": { "label": "Tool" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "tools04", "label": "Agents as tools (04) · 도구로서의 에이전트" },
+    { "id": "par05", "label": "Graph, parallel (05) · 병렬 그래프" },
+    { "id": "cond05", "label": "Graph, conditional (05) · 조건 분기 그래프" },
+    { "id": "swarm06", "label": "Swarm (06) · 자율 핸드오프" }
+  ],
+  "nodes": [
+    {
+      "id": "q4", "lane": "tools04", "col": 0, "type": "external", "label": "User query", "sublabel": "customer_query",
+      "explanation": "EN: A single prompt such as 'hiking boots, write the final response to the current directory' or 'plan my trip to Patagonia'. KO: '하이킹 부츠를 찾고 최종 답변을 현재 디렉터리에 쓰라' 또는 '파타고니아 여행 계획' 같은 단일 프롬프트입니다.",
+      "sources": [{ "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 649, "end_line": 656, "label": "customer_query" }]
+    },
+    {
+      "id": "orch", "lane": "tools04", "col": 1, "type": "backend", "label": "Orchestrator", "sublabel": "routes by system prompt",
+      "explanation": "EN: One Agent whose prompt maps question types to tools. Its tools are three specialist agents plus file_write. The LLM chooses the tool; it can call several in one turn (research, then trip planning). KO: 프롬프트가 질문 유형을 도구에 매핑하는 단일 에이전트입니다. 도구는 전문가 에이전트 3개와 file_write입니다. 도구 선택은 LLM이 하며 한 번에 여러 개(리서치 후 여행 계획)를 호출할 수 있습니다.",
+      "sources": [
+        { "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 521, "end_line": 530, "label": "routing prompt" },
+        { "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 547, "end_line": 555, "label": "Agent(tools=[...])" }
+      ]
+    },
+    {
+      "id": "spec", "lane": "tools04", "col": 2, "type": "backend", "yOffset": -34, "label": "Specialist agent", "sublabel": "research · product · trip",
+      "explanation": "EN: Each specialist is a @tool function that builds a fresh Agent with its own system prompt, calls it, and returns str(response) (or an error string). The orchestrator sees only that text. KO: 각 전문가는 자체 시스템 프롬프트로 새 Agent를 만들어 호출하고 str(response)(또는 오류 문자열)를 반환하는 @tool 함수입니다. 오케스트레이터는 그 텍스트만 봅니다.",
+      "sources": [
+        { "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 333, "end_line": 352, "label": "research_assistant" },
+        { "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 377, "end_line": 396, "label": "product_recommendation" },
+        { "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 484, "end_line": 503, "label": "trip_planning" }
+      ]
+    },
+    {
+      "id": "fw", "lane": "tools04", "col": 2, "type": "messagebus", "yOffset": 34, "label": "file_write", "sublabel": "strands_tools",
+      "explanation": "EN: Built-in tool the orchestrator can call to save the final answer (the hiking-boot example asks for it). BYPASS_TOOL_CONSENT is set so it runs without a prompt. KO: 오케스트레이터가 최종 답변을 저장할 때 호출하는 기본 제공 도구입니다(하이킹 부츠 예제가 요청). BYPASS_TOOL_CONSENT가 설정되어 확인 없이 실행됩니다.",
+      "sources": [{ "path": "strands_agents/04-agent-as-tool/agent-as-tools.ipynb", "line": 649, "end_line": 656, "label": "file_write request" }]
+    },
+    {
+      "id": "g_fin", "lane": "par05", "col": 0, "type": "backend", "label": "finance_expert", "sublabel": "entry point",
+      "explanation": "EN: Entry node of the four-agent graph (set_entry_point). KO: 4개 에이전트 그래프의 진입 노드입니다(set_entry_point).",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2327, "end_line": 2349, "label": "parallel graph" }]
+    },
+    {
+      "id": "g_tech", "lane": "par05", "col": 1, "type": "backend", "yOffset": -34, "label": "tech_expert", "sublabel": "runs beside market",
+      "explanation": "EN: Depends on finance_expert only, so it can run alongside market_expert. KO: finance_expert에만 의존하므로 market_expert와 나란히 실행될 수 있습니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2336, "end_line": 2339, "label": "add_edge" }]
+    },
+    {
+      "id": "g_mkt", "lane": "par05", "col": 1, "type": "backend", "yOffset": 34, "label": "market_expert", "sublabel": "runs beside tech",
+      "explanation": "EN: Depends on finance_expert only. KO: finance_expert에만 의존합니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2336, "end_line": 2339, "label": "add_edge" }]
+    },
+    {
+      "id": "g_risk", "lane": "par05", "col": 2, "type": "backend", "label": "risk_analyst", "sublabel": "waits for both",
+      "explanation": "EN: Has edges from tech_expert and market_expert, so it receives both outputs and produces the final assessment. KO: tech_expert와 market_expert 양쪽에서 엣지를 받아 두 결과를 모아 최종 평가를 만듭니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2338, "end_line": 2339, "label": "joins" }]
+    },
+    {
+      "id": "c_cls", "lane": "cond05", "col": 0, "type": "backend", "label": "classifier", "sublabel": "Technical or Business",
+      "explanation": "EN: Entry node. Its system prompt returns only 'Technical' or 'Business'. KO: 진입 노드이며 시스템 프롬프트가 'Technical' 또는 'Business'만 반환하도록 지시합니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2732, "end_line": 2762, "label": "conditional graph" }]
+    },
+    {
+      "id": "c_tech", "lane": "cond05", "col": 1, "type": "backend", "yOffset": -34, "label": "technical_report", "sublabel": "only if is_technical",
+      "explanation": "EN: Runs only when the classifier's text contains 'technical'. KO: 분류기 결과 텍스트에 'technical'이 포함될 때만 실행됩니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2739, "end_line": 2755, "label": "is_technical" }]
+    },
+    {
+      "id": "c_biz", "lane": "cond05", "col": 1, "type": "backend", "yOffset": 34, "label": "business_report", "sublabel": "only if is_business",
+      "explanation": "EN: Runs only when the classifier's text contains 'business'. The notebook runs one technical and one business prompt to compare which nodes execute. KO: 분류기 결과 텍스트에 'business'가 포함될 때만 실행됩니다. 노트북은 기술/비즈니스 프롬프트를 각각 실행해 실행되는 노드를 비교합니다.",
+      "sources": [{ "path": "strands_agents/05-graph-agent/graph.ipynb", "line": 2746, "end_line": 2756, "label": "is_business" }]
+    },
+    {
+      "id": "s_task", "lane": "swarm06", "col": 0, "type": "external", "label": "Task", "sublabel": "swarm(prompt)",
+      "explanation": "EN: One task for the whole swarm: a 300-word blog post plus a one-sentence social summary. There is no orchestrator node. KO: 스웜 전체에 하나의 작업(300단어 블로그 글과 한 문장 SNS 요약)을 줍니다. 오케스트레이터 노드는 없습니다.",
+      "sources": [{ "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 549, "end_line": 552, "label": "swarm(...)" }]
+    },
+    {
+      "id": "s_res", "lane": "swarm06", "col": 1, "type": "backend", "label": "research_agent", "sublabel": "facts and key aspects",
+      "explanation": "EN: One of four Agents given to Swarm([...]). Each automatically gets handoff_to_agent and complete_swarm_task and shares working memory. KO: Swarm([...])에 전달되는 4개 에이전트 중 하나입니다. 각 에이전트는 handoff_to_agent와 complete_swarm_task를 자동으로 받고 작업 메모리를 공유합니다.",
+      "sources": [
+        { "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 405, "end_line": 410, "label": "research_agent" },
+        { "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 450, "end_line": 460, "label": "Swarm(...)" }
+      ]
+    },
+    {
+      "id": "s_cre", "lane": "swarm06", "col": 2, "type": "backend", "label": "creative_agent", "sublabel": "novel approaches",
+      "explanation": "EN: Builds on what other agents contributed. The order shown is the notebook's example, not a fixed pipeline; any agent may hand off to any other. KO: 다른 에이전트의 결과 위에 창의적 접근을 더합니다. 표시된 순서는 노트북의 예시일 뿐 고정 파이프라인이 아니며, 어떤 에이전트든 다른 에이전트에게 넘길 수 있습니다.",
+      "sources": [{ "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 412, "end_line": 418, "label": "creative_agent" }]
+    },
+    {
+      "id": "s_cri", "lane": "swarm06", "col": 3, "type": "backend", "label": "critical_agent", "sublabel": "finds flaws",
+      "explanation": "EN: Reviews proposals and suggests improvements. KO: 제안을 검토하고 개선점을 제시합니다.",
+      "sources": [{ "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 420, "end_line": 426, "label": "critical_agent" }]
+    },
+    {
+      "id": "s_sum", "lane": "swarm06", "col": 4, "type": "backend", "label": "summarizer_agent", "sublabel": "final synthesis",
+      "explanation": "EN: Combines all contributions into the final answer. KO: 모든 기여를 종합해 최종 답변을 만듭니다.",
+      "sources": [{ "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 428, "end_line": 433, "label": "summarizer_agent" }]
+    },
+    {
+      "id": "s_out", "lane": "swarm06", "col": 5, "type": "external", "label": "SwarmResult", "sublabel": "status, node_history",
+      "explanation": "EN: The result exposes status, node_history, per-node results, execution_count and accumulated_usage. Limits: max_handoffs=8, max_iterations=8, 480 s total, 120 s per node, and repetitive-handoff detection (at least 3 unique agents in the last 8 handoffs). KO: 결과는 status, node_history, 노드별 결과, execution_count, accumulated_usage를 제공합니다. 제한: max_handoffs=8, max_iterations=8, 총 480초, 노드당 120초, 반복 핸드오프 감지(최근 8회 중 고유 에이전트 3개 이상).",
+      "sources": [{ "path": "strands_agents/06-swarm-agent/swarm.ipynb", "line": 450, "end_line": 460, "label": "limits" }]
+    }
+  ],
+  "edges": [
+    { "id": "q4-orch", "from": "q4", "to": "orch", "variant": "emphasis" },
+    { "id": "orch-spec", "from": "orch", "to": "spec", "label": "tool call" },
+    { "id": "orch-fw", "from": "orch", "to": "fw", "label": "save answer", "variant": "dashed", "role": "branch" },
+    { "id": "fin-tech", "from": "g_fin", "to": "g_tech", "variant": "default" },
+    { "id": "fin-mkt", "from": "g_fin", "to": "g_mkt", "variant": "default" },
+    { "id": "tech-risk", "from": "g_tech", "to": "g_risk", "variant": "default" },
+    { "id": "mkt-risk", "from": "g_mkt", "to": "g_risk", "variant": "default" },
+    { "id": "cls-tech", "from": "c_cls", "to": "c_tech", "label": "is_technical", "variant": "security" },
+    { "id": "cls-biz", "from": "c_cls", "to": "c_biz", "label": "is_business", "variant": "security" },
+    { "id": "task-res", "from": "s_task", "to": "s_res", "variant": "emphasis" },
+    { "id": "res-cre", "from": "s_res", "to": "s_cre", "label": "handoff", "variant": "dashed" },
+    { "id": "cre-cri", "from": "s_cre", "to": "s_cri", "label": "handoff", "variant": "dashed" },
+    { "id": "cri-sum", "from": "s_cri", "to": "s_sum", "label": "handoff", "variant": "dashed" },
+    { "id": "sum-out", "from": "s_sum", "to": "s_out", "label": "complete task", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Who decides the next step", "items": ["Agents as tools: the orchestrator LLM, per turn", "Graph: edges and condition functions written in code", "Swarm: each agent, through handoff_to_agent"] },
+    { "dot": "amber", "title": "Also in the notebooks (not drawn)", "items": ["04: a manual research_agent → summary_agent chain, plain Python calls", "05: a basic graph team_lead → analyst and expert", "06: a swarm tool that builds the team at runtime"] }
+  ]
+}

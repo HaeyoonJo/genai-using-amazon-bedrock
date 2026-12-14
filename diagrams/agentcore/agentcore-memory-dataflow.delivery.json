@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b5b260b3-b3d5-4586-af71-5d53819aaf41",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/src/agentcore-memory-dataflow.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/agentcore/agentcore-memory-dataflow.html",
+  "specification": {
+    "sha256": "d8a2643dfeb18652a195524ac16f9afa8be8f484d732410924cef24c26c042ec",
+    "bytes": 11652
+  },
+  "artifact": {
+    "sha256": "c29aa95c05b9131c6909f105561dd0c8a997c893fed5462c05dd965282d434d2",
+    "bytes": 950710
+  }
+}

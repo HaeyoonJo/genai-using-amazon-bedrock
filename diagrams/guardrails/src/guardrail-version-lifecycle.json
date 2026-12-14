@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Guardrail versions: DRAFT to numbered snapshots",
+    "subtitle": "가드레일 버전: DRAFT에서 번호 있는 스냅샷으로",
+    "output": "diagrams/guardrails/guardrail-version-lifecycle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "mainPath": ["draft", "draft_edited", "version2"],
+  "states": [
+    {
+      "id": "draft", "type": "start", "label": "DRAFT", "sublabel": "HATE filter HIGH", "tag": "mutable", "step": "01",
+      "explanation": "EN: create_guardrail returns the guardrail id and ARN, and the resource starts as DRAFT, the only mutable version, used for development and testing. KO: create_guardrail은 guardrail id와 ARN을 반환하며 리소스는 변경 가능한 유일한 버전인 DRAFT로 시작합니다. 개발과 테스트에 사용합니다.",
+      "sources": [{ "path": "guardrails/01-secure_chatbots.ipynb", "line": 207, "end_line": 210, "label": "create_guardrail" }]
+    },
+    {
+      "id": "version1", "type": "success", "label": "Version 1", "sublabel": "snapshot of the first DRAFT", "tag": "immutable", "step": "02",
+      "explanation": "EN: create_guardrail_version snapshots the current DRAFT; the saved output prints version 1. Numbered versions are immutable, so later edits never change it. KO: create_guardrail_version이 현재 DRAFT의 스냅샷을 만들며 저장된 출력에는 버전 1이 표시됩니다. 번호 있는 버전은 변경할 수 없으므로 이후 수정이 영향을 주지 않습니다.",
+      "sources": [{ "path": "guardrails/01-secure_chatbots.ipynb", "line": 394, "end_line": 400, "label": "create version 1" }]
+    },
+    {
+      "id": "draft_edited", "type": "active", "label": "DRAFT, edited", "sublabel": "HATE filter MEDIUM", "tag": "mutable", "step": "03",
+      "explanation": "EN: update_guardrail rewrites the whole DRAFT configuration (HATE input and output strength HIGH to MEDIUM). Only DRAFT can be updated; get_guardrail with guardrailVersion=DRAFT reads it back. KO: update_guardrail은 DRAFT 전체 구성을 다시 씁니다(HATE 입력, 출력 강도 HIGH에서 MEDIUM). DRAFT만 수정할 수 있으며 get_guardrail에 guardrailVersion=DRAFT를 주면 다시 읽을 수 있습니다.",
+      "sources": [
+        { "path": "guardrails/01-secure_chatbots.ipynb", "line": 494, "end_line": 513, "label": "update_guardrail" },
+        { "path": "guardrails/01-secure_chatbots.ipynb", "line": 680, "end_line": 683, "label": "get DRAFT" }
+      ]
+    },
+    {
+      "id": "version2", "type": "success", "label": "Version 2", "sublabel": "snapshot of the edited DRAFT", "tag": "immutable", "step": "04",
+      "explanation": "EN: A second create_guardrail_version call, described as 'Version 2: Updated HATE filter to MEDIUM strength'. The notebook assigns it to version_response_2 only, so no later call uses it. KO: create_guardrail_version을 한 번 더 호출하며 설명은 'Version 2: Updated HATE filter to MEDIUM strength'입니다. 노트북은 이를 version_response_2에만 저장하므로 이후 호출에서 사용하지 않습니다.",
+      "sources": [{ "path": "guardrails/01-secure_chatbots.ipynb", "line": 706, "end_line": 709, "label": "create version 2" }]
+    },
+    {
+      "id": "in_use", "type": "active", "label": "In use", "sublabel": "guardrail_version = 1", "tag": "tests + agent",
+      "explanation": "EN: The variable guardrail_version holds version 1. apply_guardrail tests and both BedrockModel instances use it, so the chatbot keeps the HIGH HATE setting even after version 2 exists. KO: guardrail_version 변수에는 버전 1이 들어 있습니다. apply_guardrail 테스트와 두 BedrockModel 인스턴스가 이를 사용하므로 버전 2가 생긴 뒤에도 챗봇은 HATE HIGH 설정을 유지합니다.",
+      "sources": [
+        { "path": "guardrails/01-secure_chatbots.ipynb", "line": 802, "end_line": 807, "label": "apply_guardrail" },
+        { "path": "guardrails/01-secure_chatbots.ipynb", "line": 1221, "end_line": 1228, "label": "BedrockModel" }
+      ]
+    }
+  ],
+  "transitions": [
+    { "id": "draft-edit", "from": "draft", "to": "draft_edited", "label": "update_guardrail", "note": "Whole config rewritten; Version 1 untouched" },
+    { "id": "edited-v2", "from": "draft_edited", "to": "version2", "label": "create_guardrail_version", "variant": "emphasis" },
+    { "id": "draft-v1", "from": "draft", "to": "version1", "label": "create_guardrail_version", "variant": "emphasis" },
+    { "id": "v1-use", "from": "version1", "to": "in_use", "label": "pinned by variable" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Rules / 규칙",
+      "items": [
+        "One mutable DRAFT, many numbered versions / DRAFT 하나와 번호 버전 여러 개",
+        "Only DRAFT can be updated / DRAFT만 수정 가능"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Watch for / 주의",
+      "items": [
+        "Version 2 exists but nothing in the notebook calls it / 버전 2는 있지만 호출하는 곳이 없음",
+        "Pass the new version number to move the agent / 에이전트를 옮기려면 새 버전 번호를 전달"
+      ]
+    }
+  ]
+}

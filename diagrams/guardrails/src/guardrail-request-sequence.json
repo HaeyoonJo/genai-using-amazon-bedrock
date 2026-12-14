@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One chat turn through a guarded Strands agent",
+    "subtitle": "가드레일이 적용된 Strands 에이전트의 한 번의 대화 턴",
+    "output": "diagrams/guardrails/guardrail-request-sequence.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "default": {
+          "label": "Call"
+        },
+        "security": {
+          "label": "Guardrail intervention"
+        },
+        "return": {
+          "label": "Response"
+        }
+      }
+    },
+    "repository": {
+      "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock.git",
+      "provider": "github",
+      "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Notebook cell",
+      "sublabel": "test_chatbot(prompt)",
+      "explanation": "EN: The caller. test_chatbot() sends the prompt to secure_chatbot and checks whether the result has stop_reason == guardrail_intervened. KO: 호출자입니다. test_chatbot()이 프롬프트를 secure_chatbot에 보내고 결과의 stop_reason이 guardrail_intervened인지 확인합니다.",
+      "sources": [
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1286,
+          "end_line": 1307,
+          "label": "test_chatbot"
+        }
+      ]
+    },
+    {
+      "id": "hist",
+      "type": "database",
+      "label": "Conversation history",
+      "sublabel": "agent.messages, in memory",
+      "explanation": "EN: Strands keeps history in memory by default. Printing agent.messages shows what was stored. A FileSessionManager or S3SessionManager can persist it, but those snippets are in a markdown cell and are never run in this notebook. KO: Strands는 기본적으로 대화 기록을 메모리에 보관합니다. agent.messages를 출력하면 저장된 내용을 볼 수 있습니다. FileSessionManager나 S3SessionManager로 영속화할 수 있지만 해당 코드는 마크다운 셀에만 있고 이 노트북에서 실행되지 않습니다.",
+      "sources": [
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1947,
+          "label": "print messages"
+        },
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1973,
+          "label": "session manager note"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Strands Agent",
+      "sublabel": "BedrockModel + system prompt",
+      "explanation": "EN: Agent(system_prompt, model=BedrockModel(...)). The model carries guardrail_id, guardrail_version (the notebook's variable, version 1), guardrail_trace=enabled and, for redacting_chatbot, the four guardrail_redact_* settings. KO: Agent(system_prompt, model=BedrockModel(...))입니다. 모델에는 guardrail_id, guardrail_version(노트북 변수, 버전 1), guardrail_trace=enabled가 설정되며 redacting_chatbot에는 guardrail_redact_* 설정 4개가 추가됩니다.",
+      "sources": [
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1221,
+          "end_line": 1228,
+          "label": "BedrockModel"
+        },
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1774,
+          "end_line": 1793,
+          "label": "redacting agent"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "Bedrock Guardrails",
+      "sublabel": "secure-chatbot-guardrail",
+      "explanation": "EN: The guardrail created in Part 1: denied topic (Fiduciary Advice), content filters, word filters incl. profanity, PII (EMAIL, PHONE, NAME anonymized; SSN, bank account, card number blocked), a regex, and grounding/relevance checks. Blocking actions take precedence over anonymizing. KO: 1부에서 만든 가드레일입니다. 거부 주제(Fiduciary Advice), 콘텐츠 필터, 욕설 포함 단어 필터, PII(EMAIL, PHONE, NAME은 익명화, SSN, 은행 계좌, 카드 번호는 차단), 정규식, grounding/relevance 검사로 구성됩니다. 차단 동작이 익명화보다 우선합니다.",
+      "sources": [
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 207,
+          "end_line": 220,
+          "label": "create_guardrail"
+        },
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 278,
+          "end_line": 290,
+          "label": "PII policy"
+        },
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1483,
+          "label": "BLOCK precedence"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "cloud",
+      "label": "Claude Sonnet 4.6",
+      "sublabel": "us.anthropic.claude-sonnet-4-6",
+      "explanation": "EN: The foundation model named in BedrockModel(model_id=...). In the saved redaction run the blocked turn reports 0 input and 0 output tokens. KO: BedrockModel(model_id=...)에 지정된 파운데이션 모델입니다. 저장된 redaction 실행 결과에서 차단된 턴은 입력, 출력 토큰이 모두 0으로 기록되어 있습니다.",
+      "sources": [
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1221,
+          "end_line": 1228,
+          "label": "model_id"
+        },
+        {
+          "path": "guardrails/01-secure_chatbots.ipynb",
+          "line": 1856,
+          "label": "saved 0-token output"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 430,
+      "label": "1 · Allowed request"
+    },
+    {
+      "from": 440,
+      "to": 660,
+      "label": "2 · Blocked request"
+    },
+    {
+      "from": 670,
+      "to": 960,
+      "label": "3 · Blocked with redaction"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ask",
+      "from": "user",
+      "to": "agent",
+      "y": 182,
+      "label": "secure_chatbot(prompt)",
+      "variant": "default"
+    },
+    {
+      "id": "guarded-call",
+      "from": "agent",
+      "to": "guard",
+      "y": 214,
+      "label": "call with guardrail id + version",
+      "variant": "default",
+      "note": "guardrail_trace is enabled"
+    },
+    {
+      "id": "input-ok",
+      "from": "guard",
+      "to": "model",
+      "y": 280,
+      "label": "input passes",
+      "variant": "default",
+      "note": "ANONYMIZE types are masked; action stays NONE"
+    },
+    {
+      "id": "model-reply",
+      "from": "model",
+      "to": "guard",
+      "y": 344,
+      "label": "model response",
+      "variant": "return"
+    },
+    {
+      "id": "output-ok",
+      "from": "guard",
+      "to": "agent",
+      "y": 376,
+      "label": "output checked",
+      "variant": "return"
+    },
+    {
+      "id": "answer",
+      "from": "agent",
+      "to": "user",
+      "y": 408,
+      "label": "assistant answer",
+      "variant": "return"
+    },
+    {
+      "id": "ask-blocked",
+      "from": "user",
+      "to": "agent",
+      "y": 476,
+      "label": "stock advice, or an SSN",
+      "variant": "default"
+    },
+    {
+      "id": "guarded-call-2",
+      "from": "agent",
+      "to": "guard",
+      "y": 508,
+      "label": "call with guardrail id + version",
+      "variant": "default"
+    },
+    {
+      "id": "intervened",
+      "from": "guard",
+      "to": "agent",
+      "y": 540,
+      "label": "GUARDRAIL_INTERVENED",
+      "variant": "security",
+      "note": "Denied topic or BLOCK PII; BLOCK wins over ANONYMIZE"
+    },
+    {
+      "id": "blocked-reply",
+      "from": "agent",
+      "to": "user",
+      "y": 612,
+      "label": "stop_reason guardrail_intervened",
+      "variant": "return",
+      "note": "Text is the guardrail's blocked message"
+    },
+    {
+      "id": "ask-redacting",
+      "from": "user",
+      "to": "agent",
+      "y": 706,
+      "label": "redacting_chatbot(401(k) question)",
+      "variant": "default"
+    },
+    {
+      "id": "guarded-call-3",
+      "from": "agent",
+      "to": "guard",
+      "y": 738,
+      "label": "same call, redaction on",
+      "variant": "default"
+    },
+    {
+      "id": "intervened-2",
+      "from": "guard",
+      "to": "agent",
+      "y": 770,
+      "label": "GUARDRAIL_INTERVENED",
+      "variant": "security"
+    },
+    {
+      "id": "redact-history",
+      "from": "agent",
+      "to": "hist",
+      "y": 802,
+      "label": "store redacted turn",
+      "variant": "default",
+      "note": "User turn becomes [Content blocked by guardrail - please rephrase your question]; reply becomes [Response blocked by guardrail]"
+    },
+    {
+      "id": "clean-history",
+      "from": "hist",
+      "to": "agent",
+      "y": 900,
+      "label": "later turns read clean history",
+      "variant": "return",
+      "note": "Blocked text is no longer in context"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "What is checked / 검사 대상",
+      "items": [
+        "Input and output sides have separate strengths / 입력과 출력 강도를 따로 설정",
+        "PROMPT_ATTACK is HIGH on input, NONE on output / PROMPT_ATTACK은 입력 HIGH, 출력 NONE"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Which version runs / 사용 버전",
+      "items": [
+        "The agent uses the guardrail_version variable, which holds version 1 / 에이전트는 버전 1을 담은 변수를 사용",
+        "Version 2 is created later but never wired in / 버전 2는 만들지만 연결되지 않음"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Not shown by the notebook / 노트북에 없는 부분",
+      "items": [
+        "Internal order of checks inside Bedrock is service behavior / Bedrock 내부 검사 순서는 서비스 동작",
+        "Session managers appear only in markdown / 세션 매니저는 마크다운에만 있음"
+      ]
+    }
+  ]
+}

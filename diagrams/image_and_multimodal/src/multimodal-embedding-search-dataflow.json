@@ -1,0 +1,306 @@
+{
+ "schema_version": 1,
+ "diagram_type": "dataflow",
+ "meta": {
+  "title": "Multimodal embedding search data flow",
+  "subtitle": "멀티모달 임베딩 검색 데이터 흐름 (text -> image)",
+  "output": "diagrams/image_and_multimodal/multimodal-embedding-search-dataflow.html",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "repository": {
+   "url": "https://github.com/HaeyoonJo/genai-using-amazon-bedrock",
+   "revision": "2ce91b8634ae499713357db78b2aa8273cd918ba",
+   "provider": "github"
+  }
+ },
+ "stages": [
+  {
+   "label": "Catalog + query"
+  },
+  {
+   "label": "Generate images"
+  },
+  {
+   "label": "Embed"
+  },
+  {
+   "label": "Vectors"
+  },
+  {
+   "label": "Search"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "desc",
+   "type": "external",
+   "label": "Product descriptions",
+   "sublabel": "21 synthetic items",
+   "stage": 0,
+   "row": 0,
+   "tag": "text",
+   "explanation": "EN: product_descriptions holds 21 text descriptions (t-shirts, jeans, sneakers, backpacks, smartwatches, coffee makers, yoga mats). They are the prompts for image generation and the labels returned with a search result. KO: product_descriptions는 티셔츠, 청바지, 스니커즈, 백팩, 스마트워치, 커피메이커, 요가매트 등 21개의 텍스트 설명입니다. 이미지 생성 프롬프트이자 검색 결과에 함께 보여줄 라벨입니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 78,
+     "label": "product_descriptions"
+    }
+   ]
+  },
+  {
+   "id": "query",
+   "type": "frontend",
+   "label": "Search query",
+   "sublabel": "text, any language",
+   "stage": 0,
+   "row": 2,
+   "tag": "text",
+   "explanation": "EN: Text queries such as 'suede sneaker', 'gloves', and French, Spanish and German phrases ('baskets en cuir blanc', 'mochila de cuero negro', 'blaue Jeans'). KO: 'suede sneaker', 'gloves' 같은 영어 질의와 프랑스어, 스페인어, 독일어 질의('baskets en cuir blanc', 'mochila de cuero negro', 'blaue Jeans')입니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 573,
+     "label": "multimodal_search"
+    }
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "cloud",
+   "label": "Stable Image Core",
+   "sublabel": "us-west-2",
+   "stage": 1,
+   "row": 0,
+   "tag": "invoke_model",
+   "explanation": "EN: create_image calls invoke_model on a bedrock-runtime client pinned to IMAGE_REGION us-west-2 (stability.stable-image-core-v1:1) with prompt, seed 2024 and png output, and decodes the base64 images. KO: create_image는 IMAGE_REGION us-west-2로 고정한 bedrock-runtime 클라이언트에서 stability.stable-image-core-v1:1을 invoke_model로 호출합니다(prompt, seed 2024, png). 응답의 base64 이미지를 디코드합니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 121,
+     "end_line": 140,
+     "label": "create_image"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "type": "database",
+   "label": "Product images",
+   "sublabel": "data/embeddings/*.png",
+   "stage": 1,
+   "row": 1,
+   "tag": "local files",
+   "explanation": "EN: Each generated image is saved as a PNG under data/embeddings, named from the first four words of its description, and the paths list keeps the order. The cleanup cell removes the folder. KO: 생성된 이미지는 설명의 첫 네 단어로 이름 붙여 data/embeddings에 PNG로 저장되고, paths 리스트가 순서를 유지합니다. 정리 셀이 폴더를 삭제합니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 206,
+     "label": "images[0].save"
+    },
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 782,
+     "label": "rmtree cleanup"
+    }
+   ]
+  },
+  {
+   "id": "nova",
+   "type": "cloud",
+   "label": "Nova 2 Multimodal Embeddings",
+   "sublabel": "invoke_model, 1024-d",
+   "stage": 2,
+   "row": 1,
+   "tag": "embeddings-v1",
+   "explanation": "EN: One model serves both sides through invoke_model with taskType SINGLE_EMBEDDING and embeddingDimension 1024. Indexing sends the base64 image with purpose GENERIC_INDEX; queries send text with purpose GENERIC_RETRIEVAL. The client uses the default region, not us-west-2. KO: 하나의 모델이 두 경로를 모두 처리합니다. invoke_model(taskType SINGLE_EMBEDDING, embeddingDimension 1024). 색인은 base64 이미지를 GENERIC_INDEX 목적으로, 질의는 텍스트를 GENERIC_RETRIEVAL 목적으로 보냅니다. 이 클라이언트는 us-west-2가 아닌 기본 리전을 사용합니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 55,
+     "label": "EMBEDDING_MODEL_ID"
+    },
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 227,
+     "end_line": 262,
+     "label": "get_multimodal_embedding"
+    }
+   ]
+  },
+  {
+   "id": "vectors",
+   "type": "backend",
+   "label": "multimodal_embeddings",
+   "sublabel": "21 x 1024 floats",
+   "stage": 3,
+   "row": 0,
+   "tag": "in memory",
+   "explanation": "EN: The loop calls get_multimodal_embedding(image_path=path) per image and appends the vector to a Python list; np.array gives the matrix (also used for the inner-product similarity heatmap). Nothing is persisted to a vector store. KO: 이미지마다 get_multimodal_embedding(image_path=path)를 호출해 벡터를 파이썬 리스트에 모으고, np.array로 행렬을 만듭니다(내적 유사도 히트맵에도 사용). 벡터 저장소에는 저장하지 않습니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 323,
+     "label": "embed each image"
+    },
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 358,
+     "label": "embeddings_array"
+    }
+   ]
+  },
+  {
+   "id": "qemb",
+   "type": "backend",
+   "label": "get_query_embedding",
+   "sublabel": "query vector",
+   "stage": 3,
+   "row": 2,
+   "tag": "GENERIC_RETRIEVAL",
+   "explanation": "EN: Returns response_body['embeddings'][0]['embedding'] for the query text, optimized for retrieval. KO: 질의 텍스트에 대해 검색에 최적화된 embeddings[0].embedding을 반환합니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 454,
+     "label": "get_query_embedding"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "type": "backend",
+   "label": "Cosine search",
+   "sublabel": "scipy cdist, argsort",
+   "stage": 4,
+   "row": 1,
+   "tag": "top_k",
+   "explanation": "EN: search() computes cdist(query, index, metric='cosine'), sorts ascending and returns the top_k indexes and distances (smaller is closer). The threshold variant keeps results at or below a distance threshold (0.6 or 0.9 in the demo). KO: search()는 cdist(query, index, metric='cosine')을 계산해 오름차순으로 정렬하고 top_k 인덱스와 거리를 반환합니다(작을수록 가깝습니다). threshold 변형은 거리가 임계값 이하인 결과만 남깁니다(데모는 0.6, 0.9).",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 434,
+     "end_line": 436,
+     "label": "search"
+    },
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 729,
+     "label": "threshold variant"
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "type": "frontend",
+   "label": "Top match",
+   "sublabel": "description + image",
+   "stage": 4,
+   "row": 2,
+   "tag": "display",
+   "explanation": "EN: The best index looks up product_descriptions[idx] and paths[idx], prints the query with the matching description and displays the PNG. KO: 가장 가까운 인덱스로 product_descriptions[idx]와 paths[idx]를 찾아 질의와 일치한 설명을 출력하고 PNG를 표시합니다.",
+   "sources": [
+    {
+     "path": "image_and_multimodal/01_bedrock-multimodal-embeddings.ipynb",
+     "line": 573,
+     "end_line": 584,
+     "label": "multimodal_search"
+    }
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "prompts",
+   "from": "desc",
+   "to": "gen",
+   "label": "prompt",
+   "classification": "text",
+   "variant": "emphasis"
+  },
+  {
+   "id": "png",
+   "from": "gen",
+   "to": "files",
+   "label": "PNG",
+   "classification": "images[0]",
+   "variant": "emphasis"
+  },
+  {
+   "id": "image-bytes",
+   "from": "files",
+   "to": "nova",
+   "label": "base64 image",
+   "classification": "GENERIC_INDEX",
+   "variant": "emphasis"
+  },
+  {
+   "id": "index-vectors",
+   "from": "nova",
+   "to": "vectors",
+   "label": "image vectors",
+   "classification": "1024-d",
+   "variant": "emphasis"
+  },
+  {
+   "id": "query-text",
+   "from": "query",
+   "to": "nova",
+   "label": "query text",
+   "classification": "GENERIC_RETRIEVAL",
+   "variant": "default"
+  },
+  {
+   "id": "query-vector",
+   "from": "nova",
+   "to": "qemb",
+   "label": "query vector",
+   "classification": "1024-d",
+   "variant": "default"
+  },
+  {
+   "id": "index-to-search",
+   "from": "vectors",
+   "to": "search",
+   "label": "index matrix",
+   "classification": "21 x 1024",
+   "variant": "emphasis"
+  },
+  {
+   "id": "query-to-search",
+   "from": "qemb",
+   "to": "search",
+   "label": "query vector",
+   "classification": "1 x 1024",
+   "variant": "default"
+  },
+  {
+   "id": "ranked",
+   "from": "search",
+   "to": "results",
+   "label": "ranked indexes",
+   "classification": "distances",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "emerald",
+   "title": "What is searched / 검색 대상",
+   "items": [
+    "EN: Only the images are indexed (the notebook embeds the PNGs, not the descriptions), so every query is text to image.",
+    "KO: 이미지(PNG)만 색인합니다. 설명 텍스트는 임베딩하지 않으므로 모든 질의는 텍스트에서 이미지 검색입니다."
+   ]
+  },
+  {
+   "dot": "orange",
+   "title": "Multilingual + threshold / 다국어, 임계값",
+   "items": [
+    "EN: French, Spanish and German queries reach the same index because the embedding model handles them directly; no translation step exists in the notebook.",
+    "KO: 프랑스어, 스페인어, 독일어 질의도 임베딩 모델이 직접 처리하며 노트북에 번역 단계는 없습니다.",
+    "EN: 'When close is not close enough': an off-catalog query such as 'gloves' still returns a nearest item unless a distance threshold filters it.",
+    "KO: 'gloves'처럼 카탈로그에 없는 질의도 임계값이 없으면 가장 가까운 항목을 반환합니다."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e3081844-e870-4a80-a2fc-cd858421df22",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/bedrock_data_automation/src/bda-blueprint-workflow.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/bedrock_data_automation/bda-blueprint-workflow.html",
+  "specification": {
+    "sha256": "f88130f62d1002fac2017babf10f59d0cc07d57ba5a24560336bdda20c8b2417",
+    "bytes": 10888
+  },
+  "artifact": {
+    "sha256": "3af57c003842048204d9e3911de45885ce3876b5ea3cdbae55b2979eb2eb327f",
+    "bytes": 952503
+  }
+}

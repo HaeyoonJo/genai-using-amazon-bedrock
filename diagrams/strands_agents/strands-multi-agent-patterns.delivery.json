@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ec5d72cf-f127-4e4b-aa37-99023a43d3ba",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/src/strands-multi-agent-patterns.json",
+  "output": "/home/participant/genai-using-amazon-bedrock/diagrams/strands_agents/strands-multi-agent-patterns.html",
+  "specification": {
+    "sha256": "99057dca9d0c901353c49b0d90621de312d42c04bde7104d8b4dfb296ae10ea4",
+    "bytes": 13201
+  },
+  "artifact": {
+    "sha256": "be7484ac39644f2ef22d518c44ea5a245b3af805c52e394428cacec7055ec458",
+    "bytes": 966164
+  }
+}
